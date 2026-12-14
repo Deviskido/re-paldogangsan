@@ -1,9 +1,12 @@
 import type { Availability } from '../src/lib/mall-availability';
 import type { DirectoryMall } from '../src/lib/mall-directory';
 import { safeExternalUrl } from '../src/lib/external-url';
+import { setTimeout as delay } from 'node:timers/promises';
 
 type Shop = Pick<DirectoryMall, 'source_id' | 'name' | 'url' | 'aliases' | 'app'>;
-export type Result = { kind: 'up' | 'down' | 'unknown'; reason: string };
+export type Result =
+  | { kind: 'up' | 'down'; reason: string }
+  | { kind: 'unknown'; reason: string; pauseSite?: boolean };
 
 export function nextState(shop: Shop, previous: Availability | undefined, result: Result, day: string): Availability | undefined {
   if (previous?.state === 'hidden' || previous?.state === 'recovering') {
@@ -36,10 +39,16 @@ const redirectHosts = new Map([
 
 const compact = (value: string) => value.normalize('NFC').toLowerCase().replace(/\s+/g, '');
 
-export function classifyPage(shop: Shop, status: number, html: string): Result {
+export function classifyPage(shop: Shop, status: number, html: string, retryAfter = false): Result {
+  if (status === 403 || status === 429 || (status === 503 && retryAfter)) {
+    return { kind: 'unknown', reason: `HTTP ${status} · 해당 사이트 점검 중단`, pauseSite: true };
+  }
   if ([404, 410].includes(status) || status >= 500) return { kind: 'down', reason: `HTTP ${status}` };
   if (status !== 200) return { kind: 'unknown', reason: `HTTP ${status}` };
   const title = html.match(/<title[^>]*>([^<]*)<\/title>/i)?.[1] ?? '';
+  if (/captcha|just a moment|access denied|접근 제한|접속 제한|too many requests/i.test(title)) {
+    return { kind: 'unknown', reason: '접근 제한 화면 · 해당 사이트 점검 중단', pauseSite: true };
+  }
   if (/domain (is )?for sale|buy this domain|도메인 판매|서비스 (종료|중지)|폐쇄된 쇼핑몰|404 not found/i.test(title)) {
     return { kind: 'down', reason: '서비스 중단 또는 도메인 판매 안내' };
   }
@@ -47,7 +56,7 @@ export function classifyPage(shop: Shop, status: number, html: string): Result {
   const hostname = new URL(shop.url).hostname;
   const expectedTitle = hostname.endsWith('.cyso.co.kr') ? '경상북도 통합 쇼핑몰' : pageTitles.get(hostname);
   const matches = [shop.name, ...shop.aliases, shop.app, expectedTitle].some(name => name && text.includes(compact(name)));
-  if (!matches || /captcha|just a moment|access denied|접근 제한|점검 중/i.test(title)) {
+  if (!matches || /점검 중/i.test(title)) {
     return { kind: 'unknown', reason: '정상 쇼핑몰 화면 확인 불가' };
   }
   return { kind: 'up', reason: '쇼핑몰 확인' };
@@ -87,7 +96,7 @@ export async function probe(shop: Shop): Promise<Result> {
       if (response.status < 300 || response.status >= 400 || !location) {
         if (response.status === 200) return classifyPage(shop, 200, await readPage(response, (shop.app ? 512 : 192) * 1024));
         await response.body?.cancel();
-        return classifyPage(shop, response.status, '');
+        return classifyPage(shop, response.status, '', response.headers.has('retry-after'));
       }
       await response.body?.cancel();
       const next = new URL(location, url);
@@ -107,4 +116,36 @@ export async function probe(shop: Shop): Promise<Result> {
     const down = ['ENOTFOUND', 'ECONNREFUSED', 'ERR_TLS_CERT_ALTNAME_INVALID', 'CERT_HAS_EXPIRED', 'TIMEOUT', 'UND_ERR_CONNECT_TIMEOUT'];
     return { kind: down.includes(reason) ? 'down' : 'unknown', reason };
   }
+}
+
+function siteKey(shop: Shop) {
+  const hostname = new URL(shop.url).hostname;
+  const host = (redirectHosts.get(hostname) ?? hostname).replace(/^www\./, '');
+  return host.endsWith('.cyso.co.kr') ? 'cyso.co.kr' : host;
+}
+
+// Only different sites run concurrently. Missing results mean no request was sent.
+export async function checkBySite(shops: Shop[], check = probe, wait: (ms: number) => Promise<void> = delay) {
+  const sites = new Map<string, Shop[]>();
+  for (const shop of shops) {
+    const key = siteKey(shop);
+    const group = sites.get(key);
+    if (group) group.push(shop);
+    else sites.set(key, [shop]);
+  }
+
+  const results = new Map<number, Result>();
+  const groups = sites.values();
+  async function worker() {
+    for (const group of groups) {
+      for (const [index, shop] of group.entries()) {
+        if (index > 0) await wait(3000);
+        const result = await check(shop);
+        results.set(shop.source_id, result);
+        if (result.kind === 'unknown' && result.pauseSite) break;
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: 5 }, worker));
+  return results;
 }

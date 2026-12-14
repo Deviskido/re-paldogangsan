@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import source from '../data/local-government-malls/malls.json';
 import availability from '../data/local-government-malls/availability.json';
 import { readAvailability, hiddenIds } from '../src/lib/mall-availability';
-import { classifyPage, nextState } from '../scripts/mall-probe';
+import { checkBySite, classifyPage, nextState } from '../scripts/mall-probe';
 import { parseMallDirectory } from '../src/lib/mall-directory';
 import { malls, mallCountsByRegion, isSample } from '../src/lib/catalog';
 
@@ -53,3 +53,39 @@ for (const change of [
   (list: any[]) => { list[0].url = list[1].url; },
 ]) { const copy = structuredClone(source); change(copy); assert.throws(() => parseMallDirectory(copy)); }
 console.log(`쇼핑몰 원본 ${directory.length}개, 공개 ${malls.length}개 · 지역 매핑·숨김·복구 검증 통과`);
+
+async function checkRequestPolicy() {
+  const stores = [1, 2, 3].map(id => ({
+    ...shop, source_id: id, url: `https://smartstore.naver.com/test-${id}`,
+  }));
+  const other = { ...shop, source_id: 4, url: 'https://another.test/' };
+  for (const limit of [
+    classifyPage(shop, 403, ''),
+    classifyPage(shop, 429, ''),
+    classifyPage(shop, 503, '', true),
+    classifyPage(shop, 200, '<title>접속 제한</title>'),
+  ]) {
+    const calls: number[] = [];
+    const results = await checkBySite([...stores, other], async store => {
+      calls.push(store.source_id);
+      return store === other ? ok : limit;
+    }, async () => assert.fail('제한 응답 이후 대기나 재시도가 없어야 합니다'));
+    assert.deepEqual(calls, [1, 4]);
+    assert.equal(results.get(1)?.kind, 'unknown');
+    assert.equal(results.get(4)?.kind, 'up');
+    assert(!results.has(2) && !results.has(3));
+  }
+  const events: number[] = [];
+  await checkBySite(stores, async store => {
+    events.push(store.source_id);
+    return ok;
+  }, async ms => { events.push(ms); });
+  assert.deepEqual(events, [1, 3000, 2, 3000, 3]);
+  assert.equal(classifyPage(shop, 503, '').kind, 'down');
+  console.log('사이트별 대기·접속 제한 시 중단·다른 사이트 독립 점검 검증 통과');
+}
+
+checkRequestPolicy().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
