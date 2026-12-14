@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="4" fill="#3B82F6"/>
-  <text x="16" y="22" font-family="Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle" fill="white">K</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36">
+  <circle cx="29" cy="9" r="7" fill="#f77a32"/>
+  <path fill="#19705a" d="M1 29 12 10q3-5 6 0l7 12-4 6-6-10-6 11Z"/>
+  <path fill="#0d493c" d="M8 33q10-2 19-14 4-5 7 0l9 14h-8l-5-8q-7 8-22 8Z"/>
 </svg>

@@ -4,6 +4,7 @@
 
 | 작업 | 파일 또는 폴더 |
 | --- | --- |
+| 브랜드(상호명) 단일 관리 | `src/config/brand.ts` (상호명 수정 후 `npm run brand:sync`로 문서·타이틀 폰트 동기화) |
 | 홈, 검색, 카테고리 화면 | `src/app/page.tsx`, `src/app/search/`, `src/app/categories/`가 `src/components/products/ProductExplorer.tsx`를 공유 |
 | 지역 선택과 URL 관리 | `src/components/useExplorerFilters.ts`, `src/types/mall.ts` |
 | 지도와 지역별 쇼핑몰 카드 | `src/components/maps/KoreaMap.tsx`, `src/components/malls/` |
