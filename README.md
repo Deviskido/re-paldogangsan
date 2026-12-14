@@ -1,6 +1,6 @@
 # 팔도강산
 
-지역 쇼핑몰 93개의 주소를 둘러보고 상품을 검색하는 Next.js 정적 웹사이트입니다. 상품 3개는 샘플이며 실제 쇼핑몰의 판매 정보와 구분됩니다.
+전국 지역 쇼핑몰을 찾아보는 Next.js 정적 웹사이트입니다. [쇼핑몰 목록과 조사 기준](data/local-government-malls/README.md)을 참고하세요. 상품 카탈로그는 실제 상품을 가져오기 전까지 비어 있습니다.
 
 ## 실행
 
@@ -26,7 +26,7 @@ npm run build
 
 ## 데이터 갱신
 
-쇼핑몰 목록은 data/malls.json을 수정합니다. 상품은 다음 명령으로 검증 후 가져옵니다.
+쇼핑몰 목록은 `data/local-government-malls/malls.json`을 수정합니다. 상품은 다음 명령으로 검증 후 가져옵니다.
 
 ~~~sh
 npm run data:import -- path/to/catalog.json

@@ -23,8 +23,8 @@ paldogangsan/
 │   ├── types/                  # 상품·쇼핑몰·검색 인덱스 데이터 계약
 │   └── styles/globals.css      # 전역 스타일과 테마
 ├── data/
-│   ├── catalog.json            # 상품 카탈로그 (현재 샘플)
-│   ├── malls.json              # 실제 쇼핑몰 주소 93개
+│   ├── catalog.json            # 상품 카탈로그
+│   ├── local-government-malls/ # 지역 쇼핑몰 목록, 조사 자료와 출처
 │   └── README.md               # 데이터 출처와 갱신 방법
 ├── public/                     # URL로 직접 제공하는 아이콘·대체 이미지
 ├── scripts/import-catalog.ts   # 현재 카탈로그 가져오기 CLI
@@ -81,7 +81,7 @@ paldogangsan/
 - 상세 이동 목록은 [file-moves.json](file-moves.json)에 기록했다. 파일 내용은 import/설정/문서 경로 변경을 제외하고 보존했다.
 
 ## 앞으로 파일을 추가할 때
-페이지는 `src/app`, 화면 조각은 담당 기능의 `src/components` 하위, 비 UI 순수 로직은 `src/lib`, 도메인 타입은 `src/types`에 둔다. 실행 데이터와 테스트 예시를 섞지 않는다. 새 쇼핑몰은 `data/malls.json`, 상품 갱신은 `npm run data:import`를 사용한다. 수집기를 구현할 때는 `tools/scrapers`의 안내를 참고한다.
+페이지는 `src/app`, 화면 조각은 담당 기능의 `src/components` 하위, 비 UI 순수 로직은 `src/lib`, 도메인 타입은 `src/types`에 둔다. 실행 데이터와 테스트 예시를 섞지 않는다. 새 쇼핑몰은 `data/local-government-malls/malls.json`, 상품 갱신은 `npm run data:import`를 사용한다. 수집기를 구현할 때는 `tools/scrapers`의 안내를 참고한다.
 
 ## 정리 후 검증 (2026-11-10)
 - 이동 기록 52개 모두 새 위치에 존재하며 이전 경로에는 파일이 남아 있지 않음을 확인했다.

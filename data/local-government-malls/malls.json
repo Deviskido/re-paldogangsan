@@ -1,0 +1,2096 @@
+[
+  {
+    "id": 104,
+    "engname": "local-mall-104",
+    "region": "서울",
+    "municipality": "서울특별시",
+    "name": "함께누리몰",
+    "aliases": [],
+    "url": "https://www.hknuri.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://news.seoul.go.kr/economy/social-economy-marketing"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 106,
+    "engname": "local-mall-106",
+    "region": "부산",
+    "municipality": "부산광역시",
+    "name": "동백몰",
+    "aliases": [],
+    "url": "https://www.busan.go.kr/depart/bssalefesta",
+    "app": "동백전",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.busan.go.kr/depart/bssalefesta"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 105,
+    "engname": "local-mall-105",
+    "region": "부산",
+    "municipality": "부산광역시",
+    "name": "부기타운",
+    "aliases": [],
+    "url": "https://smartstore.naver.com/boogitown",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.busan.go.kr/news/totalnews01/view?curPage=42&dataNo=72107"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 1,
+    "engname": "we-mall",
+    "region": "대구",
+    "municipality": "대구광역시",
+    "name": "우리몰",
+    "aliases": [],
+    "url": "https://wemall.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 2,
+    "engname": "cham-dalseong-dalseong-county",
+    "region": "대구",
+    "municipality": "달성군",
+    "name": "참달성",
+    "aliases": [
+      "참달성 (달성군)"
+    ],
+    "url": "https://chamds.com/",
+    "status": "error",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 107,
+    "engname": "local-mall-107",
+    "region": "인천",
+    "municipality": "옹진군",
+    "name": "옹진자연",
+    "aliases": [],
+    "url": "https://ongjinmall.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.news1.kr/local/incheon/6332174"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 3,
+    "engname": "gwangju-kimchi-mall",
+    "region": "광주",
+    "municipality": "광주광역시",
+    "name": "광주김치몰",
+    "aliases": [],
+    "url": "https://www.k-kimchi.kr/index.php",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.k-kimchi.kr/index.php"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 4,
+    "engname": "daejeon-love-mall",
+    "region": "대전",
+    "municipality": "대전광역시",
+    "name": "대전사랑몰",
+    "aliases": [],
+    "url": "https://ontongdaejeon.ezwel.com/onnuri/main",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117915"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 108,
+    "engname": "local-mall-108",
+    "region": "울산",
+    "municipality": "울산광역시",
+    "name": "울산몰",
+    "aliases": [],
+    "url": "https://www.ulsan.go.kr/u/rep/bbs/view.ulsan?bbsId=BBS_0000000000000027&dataId=170686&mId=001004003001000000",
+    "app": "울산페이",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.ulsan.go.kr/u/rep/bbs/view.ulsan?bbsId=BBS_0000000000000027&dataId=170686&mId=001004003001000000"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 109,
+    "engname": "local-mall-109",
+    "region": "세종",
+    "municipality": "세종특별자치시",
+    "name": "따사누리",
+    "aliases": [],
+    "url": "https://www2.sejong.go.kr/dsnuri/biz/index.do",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www2.sejong.go.kr/"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 7,
+    "engname": "gwangmyeong-value-mall",
+    "region": "경기",
+    "municipality": "광명시",
+    "name": "광명가치몰",
+    "aliases": [],
+    "url": "http://gmsocial.mangotree.co.kr/mall/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 9,
+    "engname": "market-gyeonggi",
+    "region": "경기",
+    "municipality": "경기도",
+    "name": "마켓경기",
+    "aliases": [],
+    "url": "https://smartstore.naver.com/marketgyeonggi",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.gafi.or.kr/web/intropage/intropageShow.do?menu_id=6fa548ad86e841e3939b7788d7a9b6c2&page_id=20969e69f93e4a06afab9418d8b5cc95"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 8,
+    "engname": "yangju-farmers-market",
+    "region": "경기",
+    "municipality": "양주시",
+    "name": "양주농부마켓",
+    "aliases": [],
+    "url": "https://market.yangju.go.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 6,
+    "engname": "osan-together-market",
+    "region": "경기",
+    "municipality": "오산시",
+    "name": "오산함께장터",
+    "aliases": [],
+    "url": "http://www.osansemall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 110,
+    "engname": "local-mall-110",
+    "region": "경기",
+    "municipality": "이천시",
+    "name": "이천향토몰",
+    "aliases": [],
+    "url": "https://www.2000localfood.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.icheon.go.kr/tour/cultureTour/manage/view.do?idx=78&mid=0303000000"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 5,
+    "engname": "chack-chack-chack",
+    "region": "경기",
+    "municipality": "경기도",
+    "name": "착착착",
+    "aliases": [],
+    "url": "https://chack3.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 12,
+    "engname": "gangneung-mall",
+    "region": "강원",
+    "municipality": "강릉시",
+    "name": "강릉몰",
+    "aliases": [],
+    "url": "https://gangneung-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 10,
+    "engname": "gangwon-the-mall",
+    "region": "강원",
+    "municipality": "강원특별자치도",
+    "name": "강원더몰",
+    "aliases": [],
+    "url": "https://gwdmall.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 13,
+    "engname": "goseong-mall",
+    "region": "강원",
+    "municipality": "고성군",
+    "name": "고성몰",
+    "aliases": [],
+    "url": "https://gwgoseong-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 14,
+    "engname": "donghae-mall",
+    "region": "강원",
+    "municipality": "동해시",
+    "name": "동해몰",
+    "aliases": [],
+    "url": "https://donghae-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 15,
+    "engname": "samcheok-mall",
+    "region": "강원",
+    "municipality": "삼척시",
+    "name": "삼척몰",
+    "aliases": [],
+    "url": "https://samcheok-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 111,
+    "engname": "local-mall-111",
+    "region": "강원",
+    "municipality": "속초시",
+    "name": "속초몰",
+    "aliases": [],
+    "url": "https://sokcho-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.sokcho.go.kr/sc/portal/sokchonews/pressrelease?articleSeq=819273"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 16,
+    "engname": "yanggu-mall",
+    "region": "강원",
+    "municipality": "양구군",
+    "name": "양구몰",
+    "aliases": [],
+    "url": "https://yanggu-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 17,
+    "engname": "yangyang-mall",
+    "region": "강원",
+    "municipality": "양양군",
+    "name": "양양몰",
+    "aliases": [],
+    "url": "https://yangyang-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 18,
+    "engname": "yeongwol-mall",
+    "region": "강원",
+    "municipality": "영월군",
+    "name": "영월몰",
+    "aliases": [],
+    "url": "https://yeongwol-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 11,
+    "engname": "wonju-mall",
+    "region": "강원",
+    "municipality": "원주시",
+    "name": "원주몰",
+    "aliases": [],
+    "url": "https://wonju-mall.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 19,
+    "engname": "inje-mall",
+    "region": "강원",
+    "municipality": "인제군",
+    "name": "인제몰",
+    "aliases": [],
+    "url": "https://inje-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 21,
+    "engname": "jeongseon-mall",
+    "region": "강원",
+    "municipality": "정선군",
+    "name": "정선몰",
+    "aliases": [],
+    "url": "https://jeongseon-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 20,
+    "engname": "cheorwon-mall",
+    "region": "강원",
+    "municipality": "철원군",
+    "name": "철원몰",
+    "aliases": [],
+    "url": "https://cheorwon-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 24,
+    "engname": "chuncheon-mall",
+    "region": "강원",
+    "municipality": "춘천시",
+    "name": "춘천몰",
+    "aliases": [],
+    "url": "https://gwch-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 22,
+    "engname": "taebaek-mall",
+    "region": "강원",
+    "municipality": "태백시",
+    "name": "태백몰",
+    "aliases": [],
+    "url": "https://taebaek-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 26,
+    "engname": "pyeongchang-mall",
+    "region": "강원",
+    "municipality": "평창군",
+    "name": "평창몰",
+    "aliases": [],
+    "url": "https://gwpc-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 25,
+    "engname": "hongcheon-mall",
+    "region": "강원",
+    "municipality": "홍천군",
+    "name": "홍천몰",
+    "aliases": [],
+    "url": "https://hongcheon-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 103,
+    "engname": "local-mall-103",
+    "region": "강원",
+    "municipality": "화천군",
+    "name": "화천몰",
+    "aliases": [],
+    "url": "https://gwhwacheon-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 23,
+    "engname": "hoengseong-mall",
+    "region": "강원",
+    "municipality": "횡성군",
+    "name": "횡성몰",
+    "aliases": [],
+    "url": "https://hoengseong-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 29,
+    "engname": "goesan-market",
+    "region": "충북",
+    "municipality": "괴산군",
+    "name": "괴산장터",
+    "aliases": [],
+    "url": "https://www.gsjangter.go.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 112,
+    "engname": "local-mall-112",
+    "region": "충북",
+    "municipality": "충청북도",
+    "name": "온충북",
+    "aliases": [],
+    "url": "https://onchib.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://news.seoul.go.kr/gov/archives/577489"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 27,
+    "engname": "eumseong-market",
+    "region": "충북",
+    "municipality": "음성군",
+    "name": "음성장터",
+    "aliases": [],
+    "url": "https://www.esjang.go.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 94,
+    "engname": "local-mall-94",
+    "region": "충북",
+    "municipality": "제천시",
+    "name": "제천로컬푸드",
+    "aliases": [],
+    "url": "https://www.jclocal.co.kr/index.local",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 28,
+    "engname": "jincheon-mall",
+    "region": "충북",
+    "municipality": "진천군",
+    "name": "진천몰",
+    "aliases": [],
+    "url": "https://jcmall.net/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 115,
+    "engname": "local-mall-115",
+    "region": "충북",
+    "municipality": "청주시",
+    "name": "청원생명쇼핑몰",
+    "aliases": [],
+    "url": "https://smmall.cheongju.go.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://smmall.cheongju.go.kr/"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 114,
+    "engname": "local-mall-114",
+    "region": "충북",
+    "municipality": "청주시",
+    "name": "청주팡",
+    "aliases": [],
+    "url": "https://www.cjpang.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.cjpang.com/"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 116,
+    "engname": "local-mall-116",
+    "region": "충북",
+    "municipality": "충주시",
+    "name": "충주씨샵",
+    "aliases": [],
+    "url": "https://chungjuc.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://council.chungju.go.kr/minutes/svc/web/cms/mnts/SvcMntsViewer.php?mode=spkr1&schSn=4018&spkrCd=MBR7050"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 113,
+    "engname": "local-mall-113",
+    "region": "충북",
+    "municipality": "제천시",
+    "name": "한방바이오제천몰",
+    "aliases": [],
+    "url": "https://www.jc-mall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.jc-mall.com/home/jc/01_jc.php"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 119,
+    "engname": "local-mall-119",
+    "region": "충남",
+    "municipality": "공주시",
+    "name": "고맛나루장터",
+    "aliases": [],
+    "url": "https://www.gmjangter.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://cyber.gongju.go.kr/onnuri/sub02_02_01.do"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 117,
+    "engname": "local-mall-117",
+    "region": "충남",
+    "municipality": "부여군",
+    "name": "굿뜨래몰",
+    "aliases": [],
+    "url": "https://goodtraemall.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://mayor.gangdong.go.kr/web/newportal/contents/gdp_004_006_004"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 30,
+    "engname": "farm-love",
+    "region": "충남",
+    "municipality": "충청남도",
+    "name": "농사랑",
+    "aliases": [],
+    "url": "https://nongsarang.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 31,
+    "engname": "dangjin-farm",
+    "region": "충남",
+    "municipality": "당진시",
+    "name": "당진팜",
+    "aliases": [],
+    "url": "https://dangjinfarm.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 33,
+    "engname": "seosan-ttre",
+    "region": "충남",
+    "municipality": "서산시",
+    "name": "서산뜨레",
+    "aliases": [],
+    "url": "https://seosanttre.com/index.html",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 95,
+    "engname": "local-mall-95",
+    "region": "충남",
+    "municipality": "아산시",
+    "name": "아산맑은물",
+    "aliases": [],
+    "url": "https://smartstore.naver.com/asan2021",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 96,
+    "engname": "local-mall-96",
+    "region": "충남",
+    "municipality": "논산시",
+    "name": "육군병장몰",
+    "aliases": [],
+    "url": "https://ns-foodmall.com",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 118,
+    "engname": "local-mall-118",
+    "region": "충남",
+    "municipality": "청양군",
+    "name": "칠갑마루",
+    "aliases": [],
+    "url": "https://칠갑마루.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://cheongyang.go.kr/tour/sub05_07.do"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 121,
+    "engname": "local-mall-121",
+    "region": "충남",
+    "municipality": "태안군",
+    "name": "태안군 농특산물 비대면 직거래장터",
+    "aliases": [],
+    "url": "https://www.taean.go.kr/area/sub09_00.do",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.taean.go.kr/area/sub09_00.do"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 32,
+    "engname": "e-hongseong-market",
+    "region": "충남",
+    "municipality": "홍성군",
+    "name": "e홍성장터",
+    "aliases": [],
+    "url": "https://ehongseong.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 41,
+    "engname": "gochang-market",
+    "region": "전북",
+    "municipality": "고창군",
+    "name": "고창마켓",
+    "aliases": [],
+    "url": "https://noblegochang.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 36,
+    "engname": "horizon-mall-gimje",
+    "region": "전북",
+    "municipality": "김제시",
+    "name": "김제지평선몰",
+    "aliases": [
+      "지평선몰(김제)"
+    ],
+    "url": "https://www.jpsmall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.jpsmall.com/board/content.php?pvcode=store&tab=2"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 35,
+    "engname": "maple-beauty-jeongeup",
+    "region": "전북",
+    "municipality": "정읍시",
+    "name": "단풍미인쇼핑몰",
+    "aliases": [
+      "단풍미인",
+      "단풍미인 (정읍)"
+    ],
+    "url": "https://www.danpoongmall.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 100,
+    "engname": "local-mall-100",
+    "region": "전북",
+    "municipality": "무주군",
+    "name": "무주반딧불사이버장터",
+    "aliases": [
+      "무주 반딧불 사이버장터",
+      "반딧불사이버장터"
+    ],
+    "url": "https://www.mj1614.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.mj1614.com/content/useguide",
+      "https://assem.muju.go.kr/minutes/svc/web/cms/mnts/SvcMntsViewer.php?schSn=2721",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 123,
+    "engname": "local-mall-123",
+    "region": "전북",
+    "municipality": "완주군",
+    "name": "완주몰",
+    "aliases": [],
+    "url": "https://smartstore.naver.com/wanju-mall",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.wanju.go.kr/news/planweb/board/list.9is?boardUid=ff8080818b024d8e018b1c99655f1226&contentUid=4028a60290c5175e0190fd6ffb4f0678&page=547&returnUrl=%2Fgallery%2Findex.9is%3F4028a60290c5175e0190fd6ffb4f0678&tmpField14=",
+      "https://www.wanju.go.kr/news/planweb/board/list.9is?boardUid=ff8080818b024d8e018b1c99655f1226&contentUid=ff808081898ba9ba0189f1e5b91501aa&page=404&returnUrl=%2Fgallery%2Findex.9is%3Fff808081898ba9ba0189f1e5b91501aa&tmpField14="
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 38,
+    "engname": "iksan-mall",
+    "region": "전북",
+    "municipality": "익산시",
+    "name": "익산몰",
+    "aliases": [],
+    "url": "https://iksanmall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 42,
+    "engname": "imsil-mall",
+    "region": "전북",
+    "municipality": "임실군",
+    "name": "임실몰",
+    "aliases": [],
+    "url": "https://www.imsilin.kr/home",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 40,
+    "engname": "jangsu-mall",
+    "region": "전북",
+    "municipality": "장수군",
+    "name": "장수몰",
+    "aliases": [],
+    "url": "https://xn--352bl9k1ze.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 37,
+    "engname": "jeonbuk-fresh-market",
+    "region": "전북",
+    "municipality": "전북특별자치도",
+    "name": "전북생생장터",
+    "aliases": [],
+    "url": "https://freshjb.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 39,
+    "engname": "jinan-highland-mall",
+    "region": "전북",
+    "municipality": "진안군",
+    "name": "진안고원몰",
+    "aliases": [],
+    "url": "https://jinangowonmall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 34,
+    "engname": "buan-grandmas-garden",
+    "region": "전북",
+    "municipality": "부안군",
+    "name": "텃밭할매",
+    "aliases": [
+      "부안 텃밭할매"
+    ],
+    "url": "https://www.xn--9z2bv5bx25anyd.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 44,
+    "engname": "haegaram",
+    "region": "전북",
+    "municipality": "전북특별자치도",
+    "name": "해가람몰",
+    "aliases": [
+      "해가람"
+    ],
+    "url": "https://haegaram.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://xn--o39a02tg9x.com/sub/brand01.html",
+      "https://www.wanju.go.kr/atc/planweb/board/view.9is?boardUid=ff8080818a49961a018ab011af3543bc&categoryUid2=&contentUid=ff808081898ba9ba0189f1c964a2014d&dataUid=4028a60291218d370192d72a5ff54847&page=247"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 120,
+    "engname": "local-mall-120",
+    "region": "전북",
+    "municipality": "순창군",
+    "name": "행복순창몰",
+    "aliases": [],
+    "url": "https://www.happyscmall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.happyscmall.co.kr/bbs/faq.php"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 124,
+    "engname": "local-mall-124",
+    "region": "전남",
+    "municipality": "고흥군",
+    "name": "고흥몰",
+    "aliases": [
+      "고흥농수산물 온라인 쇼핑 고흥몰"
+    ],
+    "url": "https://go-hmall.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://goheung.go.kr/contentsView.do?pageId=www351",
+      "https://www.goheung.go.kr/contentsView.do?pageId=www733",
+      "https://www.goheung.go.kr/home/www/down/www453/2026/13%20%EB%86%8D%EC%97%85%EC%A0%95%EC%B1%85%EA%B3%BC.pdf"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 61,
+    "engname": "gokseong-mall-gokseong-agricultural-products-mall",
+    "region": "전남",
+    "municipality": "곡성군",
+    "name": "곡성몰",
+    "aliases": [
+      "곡성기차마을장터",
+      "곡성몰 (곡성군농특산물중개몰)"
+    ],
+    "url": "https://www.gokseongmall.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.jeonnam.go.kr/contentsView.do?menuId=jeonnam0502060300",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 101,
+    "engname": "local-mall-101",
+    "region": "전남",
+    "municipality": "광양시",
+    "name": "광양 농특산물온라인마켓",
+    "aliases": [
+      "농특산물온라인마켓"
+    ],
+    "url": "https://www.gwangyang.go.kr/shop",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 49,
+    "engname": "naju-mall",
+    "region": "전남",
+    "municipality": "나주시",
+    "name": "나주몰",
+    "aliases": [],
+    "url": "https://najumall.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 45,
+    "engname": "namdo-market",
+    "region": "전남",
+    "municipality": "전남",
+    "name": "남도장터",
+    "aliases": [],
+    "url": "https://www.jnmall.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 58,
+    "engname": "damyang-market",
+    "region": "전남",
+    "municipality": "담양군",
+    "name": "담양장터",
+    "aliases": [],
+    "url": "https://damyangmk.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 125,
+    "engname": "local-mall-125",
+    "region": "전남",
+    "municipality": "무안군",
+    "name": "맛뜰무안몰",
+    "aliases": [],
+    "url": "https://muanshop.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://muanshop.com/"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 48,
+    "engname": "boseong-mall",
+    "region": "전남",
+    "municipality": "보성군",
+    "name": "보성몰",
+    "aliases": [],
+    "url": "https://boseongmall.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 52,
+    "engname": "jangheung-mall-mountain-sea-jangheung-mall",
+    "region": "전남",
+    "municipality": "장흥군",
+    "name": "산들해랑장흥몰",
+    "aliases": [
+      "장흥몰 (산들해랑장흥몰)"
+    ],
+    "url": "https://okjmall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 50,
+    "engname": "suncheon-local-food-together-store",
+    "region": "전남",
+    "municipality": "순천시",
+    "name": "순천로컬푸드 함께가게",
+    "aliases": [
+      "순천로컬푸드",
+      "순천로컬푸드함께가게"
+    ],
+    "url": "https://sclocal.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 51,
+    "engname": "shinan-1004-mall",
+    "region": "전남",
+    "municipality": "신안군",
+    "name": "신안1004몰",
+    "aliases": [],
+    "url": "https://shinan1004mall.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 102,
+    "engname": "local-mall-102",
+    "region": "전남",
+    "municipality": "영광군",
+    "name": "영광몰",
+    "aliases": [],
+    "url": "https://www.ygmall.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.ygmall.kr/",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 53,
+    "engname": "gichandeul-yeongam-mall",
+    "region": "전남",
+    "municipality": "영암군",
+    "name": "영암몰",
+    "aliases": [
+      "기찬들영암몰"
+    ],
+    "url": "https://yeongammall.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.jeonnam.go.kr/M7116/boardView.do?menuId=jeonnam0202000000&seq=1960784",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 55,
+    "engname": "wando-county-e-shop",
+    "region": "전남",
+    "municipality": "완도군",
+    "name": "완도청정마켓",
+    "aliases": [
+      "완도군이숍",
+      "완도군 e-shop"
+    ],
+    "url": "https://wandofood.go.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.jeonnam.go.kr/contentsView.do?menuId=jeonnam0502060300",
+      "https://www.jeonnam.go.kr/M7116/boardView.do?menuId=jeonnam0202000000&seq=1960784",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 126,
+    "engname": "local-mall-126",
+    "region": "전남",
+    "municipality": "장성군",
+    "name": "장성몰",
+    "aliases": [],
+    "url": "https://www.jangseongmall.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.jangseongmall.co.kr/"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 54,
+    "engname": "jindo-arirang-mall",
+    "region": "전남",
+    "municipality": "진도군",
+    "name": "진도아리랑쇼핑몰",
+    "aliases": [
+      "진도아리랑몰"
+    ],
+    "url": "https://jindoarirangmall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 59,
+    "engname": "green-trust-gangjin",
+    "region": "전남",
+    "municipality": "강진군",
+    "name": "초록믿음강진",
+    "aliases": [
+      "초록믿음",
+      "초록믿음(강진)"
+    ],
+    "url": "https://greengj.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.jeonnam.go.kr/contentsView.do?menuId=jeonnam0502060300",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 56,
+    "engname": "hampyeong-cheonji-mall",
+    "region": "전남",
+    "municipality": "함평군",
+    "name": "함평천지몰",
+    "aliases": [],
+    "url": "https://hampyeongm.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://hampyeongm.com/",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 57,
+    "engname": "haenam-smile",
+    "region": "전남",
+    "municipality": "해남군",
+    "name": "해남미소",
+    "aliases": [],
+    "url": "https://www.hnmiso.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 47,
+    "engname": "happy-good-farm",
+    "region": "전남",
+    "municipality": "전남",
+    "name": "해피굿팜",
+    "aliases": [],
+    "url": "https://shop.goodfarm.net/www/index.php?mode=main",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 60,
+    "engname": "hwasun-farm",
+    "region": "전남",
+    "municipality": "화순군",
+    "name": "화순팜",
+    "aliases": [],
+    "url": "https://www.hwasunfarm.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 79,
+    "engname": "gyeongsan-mall",
+    "region": "경북",
+    "municipality": "경산시",
+    "name": "경산몰",
+    "aliases": [],
+    "url": "https://gsmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 80,
+    "engname": "gyeongju-mall",
+    "region": "경북",
+    "municipality": "경주시",
+    "name": "경주몰",
+    "aliases": [],
+    "url": "https://gjmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 71,
+    "engname": "goryeong-mall",
+    "region": "경북",
+    "municipality": "고령군",
+    "name": "고령몰",
+    "aliases": [],
+    "url": "https://grmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 81,
+    "engname": "gumi-farm",
+    "region": "경북",
+    "municipality": "구미시",
+    "name": "구미팜",
+    "aliases": [],
+    "url": "https://gmmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 72,
+    "engname": "gimcheon-nodaji-market",
+    "region": "경북",
+    "municipality": "김천시",
+    "name": "김천팜앤장터",
+    "aliases": [
+      "김천노다지장터"
+    ],
+    "url": "https://gcmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159",
+      "https://gcmall.cyso.co.kr/shop/item.php?it_id=1720147771",
+      "https://www.gc.go.kr/download/main/sub01/jaejung/20250828/01.pdf"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 63,
+    "engname": "sangju-myeongsil-sangju-mall",
+    "region": "경북",
+    "municipality": "상주시",
+    "name": "명실상주몰",
+    "aliases": [
+      "상주 명실상주몰"
+    ],
+    "url": "https://sjmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 74,
+    "engname": "mungyeong-morning-of-saejae",
+    "region": "경북",
+    "municipality": "문경시",
+    "name": "문경 새재의아침",
+    "aliases": [
+      "문경 새제의아침",
+      "문경새재의 아침",
+      "문경새재의아침"
+    ],
+    "url": "https://mgmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://council.gbmg.go.kr/viewer/minutes/3748.do",
+      "https://mgmall.cyso.co.kr/shop/item.php?it_id=1698888172",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 82,
+    "engname": "starlight-village-market-yeongcheon",
+    "region": "경북",
+    "municipality": "영천시",
+    "name": "별빛촌장터",
+    "aliases": [
+      "별빛촌장터(영천)"
+    ],
+    "url": "https://01000.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 70,
+    "engname": "bonghwa-market",
+    "region": "경북",
+    "municipality": "봉화군",
+    "name": "봉화장터",
+    "aliases": [],
+    "url": "https://bmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 62,
+    "engname": "cyso-gyeongbuk-mall",
+    "region": "경북",
+    "municipality": "경상북도",
+    "name": "사이소",
+    "aliases": [
+      "사이소(경북몰)"
+    ],
+    "url": "https://www.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 97,
+    "engname": "local-mall-97",
+    "region": "경북",
+    "municipality": "성주군",
+    "name": "성주참외공식쇼핑몰",
+    "aliases": [
+      "성주참외",
+      "성주몰"
+    ],
+    "url": "https://sjcmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://sj.go.kr/page.do?mnu_uid=1090",
+      "https://sjcouncil.go.kr/mnts/cnts/mnt/mntsViewer.php?mode=spkr1&schSn=11252&spkrCd=MBR8010",
+      "https://fliphtml5.com/ubpbn/mcxp/2024_%EC%B6%94%EC%84%9D_%EC%83%9D%EC%82%B0%ED%92%88_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%E3%80%8C%EB%B3%84%EA%B3%A0%EC%9D%84_%EC%84%B1%EC%A3%BC_%EB%93%9C%EB%A6%BC%EC%9D%B4%E3%80%8D/",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 127,
+    "engname": "local-mall-127",
+    "region": "경북",
+    "municipality": "경상북도",
+    "name": "실라리안 공식몰",
+    "aliases": [
+      "실라리안몰"
+    ],
+    "url": "https://silla4989.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://council.gb.go.kr/record/main?uid=15432",
+      "https://silla4989.com/shopinfo/company.html",
+      "https://www.gb.go.kr/Main/open_contents/section/ftc/page.do?LARGE_CODE=1070&MEDIUM_CODE=8&SMALL_CODE=60&mnu_uid=15363"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 66,
+    "engname": "andong-market",
+    "region": "경북",
+    "municipality": "안동시",
+    "name": "안동장터",
+    "aliases": [],
+    "url": "https://andongjang.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 78,
+    "engname": "yeongdeok-market",
+    "region": "경북",
+    "municipality": "영덕군",
+    "name": "영덕장터",
+    "aliases": [],
+    "url": "https://ydmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 68,
+    "engname": "yeongyang-onsim-market",
+    "region": "경북",
+    "municipality": "영양군",
+    "name": "영양온심마켓",
+    "aliases": [],
+    "url": "https://onsim.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 65,
+    "engname": "yeongju-market-day",
+    "region": "경북",
+    "municipality": "영주시",
+    "name": "영주장날",
+    "aliases": [],
+    "url": "https://yjmarket.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 73,
+    "engname": "yecheon-market",
+    "region": "경북",
+    "municipality": "예천군",
+    "name": "예천장터",
+    "aliases": [],
+    "url": "https://ycjang.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 69,
+    "engname": "ulleungdo",
+    "region": "경북",
+    "municipality": "울릉군",
+    "name": "울릉몰",
+    "aliases": [
+      "울릉도"
+    ],
+    "url": "https://ulmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 77,
+    "engname": "uljin-mall",
+    "region": "경북",
+    "municipality": "울진군",
+    "name": "울진몰",
+    "aliases": [],
+    "url": "https://ujmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 76,
+    "engname": "uiseong-market-day",
+    "region": "경북",
+    "municipality": "의성군",
+    "name": "의성장날",
+    "aliases": [],
+    "url": "https://esmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 64,
+    "engname": "cheongdo-cheong-live",
+    "region": "경북",
+    "municipality": "청도군",
+    "name": "청리브",
+    "aliases": [
+      "청도 청리브"
+    ],
+    "url": "https://cdmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 67,
+    "engname": "cheongsong-mall",
+    "region": "경북",
+    "municipality": "청송군",
+    "name": "청송몰",
+    "aliases": [],
+    "url": "https://csmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 75,
+    "engname": "chilgok-mall",
+    "region": "경북",
+    "municipality": "칠곡군",
+    "name": "칠곡몰",
+    "aliases": [],
+    "url": "https://cgmall.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 83,
+    "engname": "pohang-market",
+    "region": "경북",
+    "municipality": "포항시",
+    "name": "포항마켓",
+    "aliases": [],
+    "url": "https://pohangmarket.cyso.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 122,
+    "engname": "local-mall-122",
+    "region": "경남",
+    "municipality": "거제시",
+    "name": "거제몰",
+    "aliases": [],
+    "url": "https://smartstore.naver.com/geojemall",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://www.geoje.go.kr/board/view.geoje?boardId=BBS_0000028&dataSid=306362458&menuCd=DOM_000008902003004000&paging=ok&startPage=25"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 128,
+    "engname": "local-mall-128",
+    "region": "경남",
+    "municipality": "거창군",
+    "name": "거창몰",
+    "aliases": [],
+    "url": "https://gcgcmall.net/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://gcgcmall.net/bbs/page.php?hid=privacy",
+      "https://gccl.go.kr/attach/record/GCCL/appendix/a09/A0005707.pdf"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 88,
+    "engname": "dinosaur-land-goseong",
+    "region": "경남",
+    "municipality": "고성군",
+    "name": "공룡나라쇼핑몰",
+    "aliases": [
+      "공룡나라 (고성)"
+    ],
+    "url": "https://www.edinomall.com/shop/smain/index.php",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 92,
+    "engname": "gimhae-on-mall",
+    "region": "경남",
+    "municipality": "김해시",
+    "name": "김해온몰",
+    "aliases": [],
+    "url": "https://gimhaemall.kr",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000119572"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 86,
+    "engname": "namhae-mall",
+    "region": "경남",
+    "municipality": "남해군",
+    "name": "남해몰",
+    "aliases": [],
+    "url": "https://enamhae.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 99,
+    "engname": "local-mall-99",
+    "region": "경남",
+    "municipality": "밀양시",
+    "name": "밀양팜",
+    "aliases": [
+      "해맑은 상상 밀양팜"
+    ],
+    "url": "https://www.miryangfarm.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://miryang.go.kr/dpt/staff.do?mnNo=1020000&owd=agricul",
+      "https://smartcity.go.kr/wp-content/uploads/2023/03/%EB%B0%80%EC%96%91%EC%8B%9C-%EC%8A%A4%EB%A7%88%ED%8A%B8%EB%8F%84%EC%8B%9C%EA%B3%84%ED%9A%8D_%EB%B3%B8%EB%B3%B4%EA%B3%A0%EC%84%9C_230103.pdf",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 129,
+    "engname": "local-mall-129",
+    "region": "경남",
+    "municipality": "하동군",
+    "name": "별천지하동쇼핑몰",
+    "aliases": [
+      "별천지 하동 쇼핑몰"
+    ],
+    "url": "https://hadongshop.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.hadongshop.co.kr/",
+      "https://hadongshop.co.kr/shop/item.php?it_id=1772472986"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 98,
+    "engname": "local-mall-98",
+    "region": "경남",
+    "municipality": "사천시",
+    "name": "사천몰",
+    "aliases": [],
+    "url": "https://4000mall.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://4000mall.kr/",
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 87,
+    "engname": "san-n-cheong-sancheong",
+    "region": "경남",
+    "municipality": "산청군",
+    "name": "산엔청몰",
+    "aliases": [
+      "산엔청 (산청)"
+    ],
+    "url": "https://sanencheong.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 131,
+    "engname": "local-mall-131",
+    "region": "경남",
+    "municipality": "합천군",
+    "name": "수려한합천",
+    "aliases": [
+      "해와인쇼핑몰",
+      "수려한 합천"
+    ],
+    "url": "https://haewain.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.hcmkt.co.kr/",
+      "https://hcedu.gne.go.kr/hcedu/cm/cntnts/cntntsView.do?cntntsId=7174&mi=13924",
+      "https://www.mafra.go.kr/bbs/home/798/330927/download.do"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 130,
+    "engname": "local-mall-130",
+    "region": "경남",
+    "municipality": "양산시",
+    "name": "양산몰",
+    "aliases": [],
+    "url": "https://www.yangsan.go.kr/portal/saeol/gosi/view.do?mid=0102010000&notAncmtMgtNo=75506",
+    "app": "양산사랑카드",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.yangsan.go.kr/portal/saeol/gosi/view.do?mid=0102010000&notAncmtMgtNo=75506"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 90,
+    "engname": "jinju-dream",
+    "region": "경남",
+    "municipality": "진주시",
+    "name": "진주드림",
+    "aliases": [],
+    "url": "https://jinjudream.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 85,
+    "engname": "toyoae-uiryeong",
+    "region": "경남",
+    "municipality": "의령군",
+    "name": "토요애",
+    "aliases": [
+      "토요애 (의령)"
+    ],
+    "url": "https://toyoae.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 91,
+    "engname": "haman-mall",
+    "region": "경남",
+    "municipality": "함안군",
+    "name": "함안몰",
+    "aliases": [],
+    "url": "https://hamanmall.com/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 89,
+    "engname": "hamyang-mall",
+    "region": "경남",
+    "municipality": "함양군",
+    "name": "함양군쇼핑몰",
+    "aliases": [
+      "함양몰"
+    ],
+    "url": "https://2900.co.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 84,
+    "engname": "e-gyeongnam-mall",
+    "region": "경남",
+    "municipality": "경상남도",
+    "name": "e경남몰",
+    "aliases": [],
+    "url": "https://egnmall.kr/",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 132,
+    "engname": "local-mall-132",
+    "region": "제주",
+    "municipality": "서귀포시",
+    "name": "서귀포in정",
+    "aliases": [
+      "서귀포 in 정",
+      "서귀포인정"
+    ],
+    "url": "https://www.sgpij.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://www.uiwang.go.kr/UWKORINFO0101/6972023",
+      "https://clik.nanet.go.kr/clikr-collection/policyinfo/95/624/2024/CLIKC1374488761372209_attach_1.pdf",
+      "https://www.jjtnews.com/news/articleView.html?idxno=24422"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 93,
+    "engname": "e-jeju-mall",
+    "region": "제주",
+    "municipality": "제주특별자치도",
+    "name": "이제주몰",
+    "aliases": [],
+    "url": "https://mall.ejeju.net/main/index.do",
+    "status": "unscraped",
+    "evidence_level": "public_directory",
+    "source_urls": [
+      "https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 133,
+    "engname": "local-mall-133",
+    "region": "제주",
+    "municipality": "제주시",
+    "name": "탐나는장터",
+    "aliases": [
+      "탐나는 장터"
+    ],
+    "url": "https://www.tamnao.com/jejusimall",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://news.seoul.go.kr/gov/archives/579376",
+      "https://air.tamnao.com/mjejusimall"
+    ],
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 134,
+    "engname": "local-mall-134",
+    "region": "제주",
+    "municipality": "제주특별자치도",
+    "name": "탐나오",
+    "aliases": [],
+    "url": "https://www.tamnao.com/",
+    "status": "unscraped",
+    "evidence_level": "operator_verified",
+    "source_urls": [
+      "https://news.seoul.go.kr/gov/archives/category/admin-news_c1/corp_affairs_c1/local-info-n1/page/10",
+      "https://record.council.jeju.kr/CLRecords/Files/FileAppendix/a12/A037296.pdf",
+      "https://air.tamnao.com/mjejusimall"
+    ],
+    "checked_at": "2026-12-14"
+  }
+]

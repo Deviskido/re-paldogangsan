@@ -4,11 +4,12 @@ import { safeExternalUrl } from '@/lib/catalog';
 export default function MallCard({ mall }: { mall: DirectoryMall }) {
   const href = safeExternalUrl(mall.url);
   return <article className="rounded-2xl border bg-white dark:bg-slate-900 p-6 flex flex-col gap-4">
-    <p className="text-sm text-emerald-800 dark:text-emerald-300">{REGION_NAMES[mall.region]}</p>
+    <p className="text-sm text-emerald-800 dark:text-emerald-300">{REGION_NAMES[mall.region]} · {mall.municipality}</p>
     <h2 className="text-xl font-bold">{mall.name}</h2>
     <p className="text-sm text-gray-600 dark:text-slate-300">{mall.collection_status === 'error' ? '수집 오류 기록 있음' : '상품 미수집'}</p>
     <p className="text-sm">{mall.product_count > 0 ? '연결된 상품 ' + mall.product_count + '개' : '아직 연결된 상품 정보가 없습니다.'}</p>
-    <p className="text-sm text-gray-500 dark:text-slate-400 break-all">{mall.url}</p>
-    {href && <a href={href} target="_blank" rel="noopener noreferrer" className="mt-auto block rounded-lg bg-emerald-900 text-white text-center p-3">쇼핑몰 방문하기 ↗</a>}
+    <p className="text-sm text-gray-500 dark:text-slate-400 break-all">{mall.app ? `${mall.app} 앱에서 이용` : mall.url}</p>
+    {!mall.app && <a className="text-sm underline" href={mall.source_urls[0]} target="_blank" rel="noopener noreferrer">출처 보기 ↗</a>}
+    {href && <a href={href} target="_blank" rel="noopener noreferrer" className="mt-auto block rounded-lg bg-emerald-900 text-white text-center p-3">{mall.app ? '이용 안내 보기' : '쇼핑몰 방문하기'} ↗</a>}
   </article>;
 }

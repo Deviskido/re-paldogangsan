@@ -1,6 +1,6 @@
 # 수집기 골격 (현재 앱과 별도)
 
-이 폴더는 이전 수집 도구를 보존한 위치입니다. 실제 쇼핑몰 파서는 아직 구현되지 않았습니다. 현재 화면 데이터는 `data/catalog.json`과 `data/malls.json`이며, 아래 과거 파이프라인은 화면을 자동 갱신하지 않습니다. 명령은 프로젝트 루트에서 실행하세요.
+이 폴더는 이전 수집 도구를 보존한 위치입니다. 실제 쇼핑몰 파서는 아직 구현되지 않았습니다. 현재 화면 데이터는 `data/catalog.json`과 `data/local-government-malls/malls.json`이며, 아래 과거 파이프라인은 화면을 자동 갱신하지 않습니다. 명령은 프로젝트 루트에서 실행하세요.
 
 # K-Mall Aggregator Scraper Architecture
 

@@ -1,0 +1,85 @@
+[
+  {
+    "region": "전북",
+    "municipality": "군산시",
+    "name": "군산팜",
+    "url": null,
+    "aliases": [],
+    "evidence_level": "needs_review",
+    "source_urls": [
+      "https://www.gunsan.go.kr/_cms/board/eFileDownload/398/659436/d0d2c0c67ec4813bd425a6144f73fd2c",
+      "https://www.gunsan.go.kr/farm/m2436/list?s_d=10&s_m=8&s_y=2018"
+    ],
+    "evidence_note": "2017년 시 업무계획과 2018년 군산팜 총회 기록 확인. 현재 운영 및 유효 쇼핑몰 주소 미확인. 현재 목록에 포함하지 말고 역사 후보로 유지.",
+    "checked_at": "2026-12-14"
+  },
+  {
+    "region": "전북",
+    "municipality": "남원시",
+    "name": "남원사랑몰",
+    "url": null,
+    "aliases": [],
+    "evidence_level": "needs_review",
+    "source_urls": [
+      "https://www.newsro.kr/articles/1955019",
+      "https://www.inews24.com/view/2037036"
+    ],
+    "evidence_note": "2026-12-14 남원시 발표를 인용한 보도는 개설 준비 단계로 설명. 운영 개시와 공식 주소 미확인; 현재 운영몰로 집계하지 않음.",
+    "checked_at": "2026-12-14"
+  },
+  {
+    "region": "경남",
+    "municipality": "통영시",
+    "name": "통영몰",
+    "url": "https://www.tyeshop.com/",
+    "aliases": [],
+    "evidence_level": "needs_review",
+    "source_urls": [
+      "https://news.seoul.go.kr/gov/archives/524145"
+    ],
+    "evidence_note": "2021년 서울시 공식 안내가 통영시 운영 확인. 현재 사이트 직접 열기는 실패했고 2026 운영 자료 미확보; 현행 운영 목록 합산 전 확인 필요.",
+    "checked_at": "2026-12-14"
+  },
+  {
+    "region": "경남",
+    "municipality": "창원시",
+    "name": "창원몰",
+    "url": null,
+    "aliases": [],
+    "evidence_level": "needs_review",
+    "source_urls": [
+      "https://council.changwon.go.kr/upload/minutes/pdf/p04/0000008693.pdf",
+      "https://www.yna.co.kr/view/AKR20231229059500052"
+    ],
+    "evidence_note": "2024-01-01 폐지 보도 및 의회 폐지조례안 확인. 역사 기록만 유지하고 현재 운영 목록에서 제외.",
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 43,
+    "engname": "sunchang-local-food-shopping-mall",
+    "name": "순창로컬푸드쇼핑몰",
+    "url": "https://smartstore.naver.com/schfarm",
+    "region": "전북",
+    "status": "unscraped",
+    "municipality": "순창군",
+    "evidence_level": "needs_review",
+    "source_urls": [
+      "https://www.yna.co.kr/view/AKR20140729140200055"
+    ],
+    "evidence_note": "기존 등록 주소의 현행 지자체 운영 근거 미확인",
+    "checked_at": "2026-12-14"
+  },
+  {
+    "id": 46,
+    "engname": "yeosu-mall",
+    "name": "여수몰",
+    "url": "http://www.yeosumall.co.kr/",
+    "region": "전남",
+    "status": "unscraped",
+    "municipality": "여수시",
+    "evidence_level": "needs_review",
+    "source_urls": [],
+    "evidence_note": "기존 등록 주소의 현행 지자체 운영 근거 미확인",
+    "checked_at": "2026-12-14"
+  }
+]

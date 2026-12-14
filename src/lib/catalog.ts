@@ -1,7 +1,7 @@
 import data from '../../data/catalog.json';
 import type { Product } from '../types/product';
 import type { Mall } from '../types/mall';
-import directory from '../../data/malls.json';
+import directory from '../../data/local-government-malls/malls.json';
 import { parseMallDirectory } from './mall-directory';
 
 export const products: Product[] = data.products;

@@ -35,15 +35,17 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
       <div className="max-w-6xl mx-auto">
         <p className="text-emerald-200 mb-4 tracking-widest text-sm">PALDOGANGSAN · 우리 지역의 발견</p>
         <h1 className="text-3xl sm:text-5xl font-bold leading-tight">{home ? <>팔도의 좋은 것들을,<br />한 곳에서 만나보세요.</> : title}</h1>
-        <p className="mt-5 text-emerald-100">지역 쇼핑몰의 상품을 찾고, 마음에 드는 판매처를 발견하세요.</p>
+        <p className="mt-5 text-emerald-100">지역별 쇼핑몰을 둘러보고 판매처에서 상품을 확인하세요.</p>
         <p className="mt-6 text-sm">쇼핑몰 주소 {malls.length}개 · {isSample ? '샘플 ' : ''}상품 {products.length}개 · 전국 17개 시·도 탐색</p>
         <Link href="/malls" className="inline-block mt-4 underline">실제 쇼핑몰 둘러보기 →</Link>
       </div>
     </header>
     <div className="max-w-6xl mx-auto px-5 py-8">
-      <p className="rounded-lg bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 p-4 text-sm mb-6">{isSample ? '상품과 가격은 샘플이며 실제 쇼핑몰과 연결되지 않습니다. 쇼핑몰 목록에서는 기존에 정리된 실제 주소로 방문할 수 있습니다.' : '구매 전 판매처에서 최신 가격과 재고를 확인해 주세요.'} <span className="block mt-1">{isSample ? '샘플 상품' : '상품 데이터'} 기준: {updatedAt.slice(0, 10)}</span></p>
+      {!products.length ? <p className="rounded-lg border p-4 mb-6">아직 등록된 상품이 없습니다. <Link href="/malls" className="underline">쇼핑몰에서 직접 상품 찾기 →</Link></p> : <>
+      <p className="rounded-lg bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 p-4 text-sm mb-6">{isSample ? '상품과 가격은 샘플이며 실제 쇼핑몰과 연결되지 않습니다.' : '구매 전 판매처에서 최신 가격과 재고를 확인해 주세요.'} <span className="block mt-1">상품 데이터 기준: {updatedAt.slice(0, 10)}</span></p>
       <label className="block font-semibold mb-2" htmlFor="product-query">상품 검색</label>
       <input id="product-query" type="search" value={query} onChange={event => update('q', event.target.value)} placeholder="상품, 쇼핑몰, 지역, 카테고리 · 초성 검색도 가능해요" className="w-full p-4 rounded-xl border bg-white dark:bg-slate-900" />
+      </>}
       <section className="mt-8" aria-labelledby="region-heading">
         <h2 id="region-heading" className="font-semibold mb-3">어느 지역을 둘러볼까요?</h2>
         <p className="text-sm text-gray-500 dark:text-slate-400 mb-3">상품의 원산지가 아닌 쇼핑몰 소재지 기준입니다.</p>
@@ -61,6 +63,7 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
           {region ? `이 지역 쇼핑몰 ${mallCountsByRegion[region] || 0}개 보기` : `전국 쇼핑몰 ${malls.length}개 보기`} →
         </Link>
       </section>
+      {products.length > 0 && <>
       <section className="mt-7" aria-labelledby="category-heading">
         <h2 id="category-heading" className="font-semibold mb-3">어떤 상품을 찾으세요?</h2>
         <div className="flex flex-wrap gap-2">{categories.map(category => <button key={category} className="filter-chip" aria-pressed={selected.includes(category)} onClick={() => toggle(category)}>{category} {categoryCounts[category]}</button>)}</div>
@@ -71,6 +74,7 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
         <button className="underline text-sm" onClick={() => router.push(pathname, { scroll: false })}>조건 초기화</button>
       </div>
       <div aria-live="polite"><ProductGrid key={params.toString()} products={results} title="찾은 상품" /></div>
+      </>}
     </div>
   </div>;
 }
