@@ -1,69 +1,78 @@
 'use client';
 
-import { useState } from 'react';
 import mapData from 'react-simple-south-korea-map-chart/dist/mapData';
-import { REGION_NAMES } from '@/types/mall';
+import { REGION_LABELS, REGION_NAMES, type Region } from '@/types/mall';
 
-const regionsByName = new Map(Object.entries(REGION_NAMES).map(([code, name]) => [name, code]));
+const regionsByName = new Map(
+  (Object.keys(REGION_NAMES) as Region[]).map(code => [REGION_NAMES[code], code])
+);
+
+// Label positions in the source map's viewBox. Small cities use a leader line.
+const labels: Record<Region, [number, number, number?, number?]> = {
+  seoul: [74, 69, 152, 126], incheon: [20, 139, 116, 135],
+  gyeonggi: [174, 168], gangwon: [275, 105],
+  chungnam: [116, 252], chungbuk: [235, 226],
+  sejong: [9, 203, 177, 243], daejeon: [12, 300, 192, 274],
+  jeonbuk: [161, 345], jeonnam: [153, 453], gwangju: [13, 392, 141, 408],
+  gyeongbuk: [327, 262], daegu: [433, 309, 301, 333],
+  gyeongnam: [255, 388], ulsan: [446, 365, 365, 364],
+  busan: [412, 441, 348, 403], jeju: [208, 603, 115, 611],
+};
 
 interface KoreaMapProps {
-  onRegionClick: (region: string) => void;
+  onRegionClick: (region: Region) => void;
   mallCounts: Record<string, number>;
   selectedRegion?: string;
 }
 
 export default function KoreaMap({ onRegionClick, mallCounts, selectedRegion }: KoreaMapProps) {
-  const [hoveredRegion, setHoveredRegion] = useState<string>();
-  const activeRegion = hoveredRegion || selectedRegion;
-  const activeName = activeRegion && REGION_NAMES[activeRegion as keyof typeof REGION_NAMES];
+  const regions = mapData.locations.flatMap(location => {
+    const code = regionsByName.get(location.name);
+    return code ? [{ ...location, code }] : [];
+  });
 
-  return <div className="mb-5 rounded-2xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 sm:p-6">
-    <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_240px]">
-      <svg viewBox={mapData.viewBox} role="group" aria-label="대한민국 지도에서 지역 선택" className="korea-map mx-auto w-full max-w-md" style={{ maxHeight: 520 }}>
-        {mapData.locations.map(location => {
-          const region = regionsByName.get(location.name);
-          if (!region) return null;
-          const count = mallCounts[region] || 0;
-          const selected = selectedRegion === region;
-          return <path
-            key={region}
-            d={location.path}
+  return (
+    <figure className="map-panel">
+      <svg viewBox="-56 -15 594 661" role="group" aria-label="대한민국 지도에서 지역 선택" className="korea-map">
+        {regions.map(({ code, name, path }) => (
+          <path
+            key={code}
+            d={path}
             role="button"
             tabIndex={0}
-            aria-label={`${location.name}, 쇼핑몰 ${count}개`}
-            aria-pressed={selected}
-            fill={selected ? '#065f46' : count > 0 ? '#6ee7b7' : '#f1f5f3'}
-            stroke={selected ? '#022c22' : '#94a39b'}
-            strokeWidth={selected ? 2.5 : 1}
-            strokeLinejoin="round"
-            onClick={() => onRegionClick(region)}
+            aria-label={`${name}, 쇼핑몰 ${mallCounts[code] || 0}개`}
+            aria-pressed={selectedRegion === code}
+            data-empty={!mallCounts[code]}
+            onClick={() => onRegionClick(code)}
             onKeyDown={event => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
-                onRegionClick(region);
+                onRegionClick(code);
               }
             }}
-            onMouseEnter={() => setHoveredRegion(region)}
-            onMouseLeave={() => setHoveredRegion(undefined)}
-            onFocus={() => setHoveredRegion(region)}
-            onBlur={() => setHoveredRegion(undefined)}
-          ><title>{location.name} · 쇼핑몰 {count}개</title></path>;
+          >
+            <title>{name} · 쇼핑몰 {mallCounts[code] || 0}개</title>
+          </path>
+        ))}
+        {regions.map(({ code, name }) => {
+          const [x, y, cityX, cityY] = labels[code];
+          return (
+            <g key={code} aria-hidden="true" className="map-label" data-selected={selectedRegion === code} data-inline={!cityX}
+              onClick={() => onRegionClick(code)}>
+              <title>{name} · 쇼핑몰 {mallCounts[code] || 0}개</title>
+              {cityX && <>
+                <line x1={x + (cityX > x ? 35 : -35)} y1={y} x2={cityX} y2={cityY} />
+                <circle cx={cityX} cy={cityY} r="5" />
+              </>}
+              <text x={x} y={y} dy=".35em" textAnchor="middle">{REGION_LABELS[code]}</text>
+            </g>
+          );
         })}
       </svg>
-      <div>
-        <p className="text-sm text-emerald-800 dark:text-emerald-300 mb-2">지도로 둘러보기</p>
-        <div aria-live="polite" className="min-h-24">
-          <h3 className="text-xl font-bold">{activeName || '궁금한 지역을 선택하세요'}</h3>
-          <p className="mt-3 text-gray-600 dark:text-slate-300">{activeRegion ? `등록 쇼핑몰 ${mallCounts[activeRegion] || 0}개` : '지도나 아래 버튼에서 지역을 선택하면 해당 지역의 쇼핑몰 목록이 바로 표시됩니다.'}</p>
-        </div>
-        <p className="text-sm text-gray-500 dark:text-slate-400 mt-4">선택한 지역을 다시 누르면 전국 쇼핑몰 목록으로 돌아갑니다.</p>
-        <div className="flex flex-wrap gap-3 text-xs mt-6">
-          <span><span className="inline-block h-3 w-3 rounded-sm bg-emerald-800 mr-1" />선택 지역</span>
-          <span><span className="inline-block h-3 w-3 rounded-sm bg-emerald-300 mr-1" />쇼핑몰 등록</span>
-          <span><span className="inline-block h-3 w-3 rounded-sm border bg-stone-100 dark:bg-slate-800 mr-1" />쇼핑몰 미등록</span>
-        </div>
-      </div>
-    </div>
-    <p className="text-xs text-gray-400 dark:text-slate-400 mt-3">지도 경계: <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/south-korea" target="_blank" rel="noopener noreferrer" className="underline">svg-maps</a> · CC BY 4.0 · 색상 및 상호작용 수정</p>
-  </div>;
+      <figcaption>
+        지도 경계 <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/south-korea"
+          target="_blank" rel="noopener noreferrer" className="underline">svg-maps</a> · CC BY 4.0 · 색상 및 상호작용 수정
+      </figcaption>
+    </figure>
+  );
 }

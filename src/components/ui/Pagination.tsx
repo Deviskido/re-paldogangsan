@@ -13,7 +13,7 @@ function visiblePages(current: number, total: number) {
   return [1, 'less', current - 1, current, current + 1, 'more', total];
 }
 
-const button = 'h-10 min-w-10 px-2 rounded-lg border dark:border-slate-600 hover:bg-blue-50 dark:hover:bg-slate-800 disabled:opacity-50';
+const button = 'h-10 min-w-10 px-2 rounded-lg border hover:border-[var(--pine)] hover:bg-[var(--wash)] disabled:opacity-50 tabular-nums';
 
 export default function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
   return (
@@ -25,7 +25,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }: Pa
         {visiblePages(currentPage, totalPages).map(page => {
           if (typeof page === 'string') return <span key={page} className="px-2" aria-hidden="true">…</span>;
           if (page === currentPage) {
-            return <span key={page} aria-current="page" className="min-w-10 p-2 rounded-lg bg-blue-600 text-white text-center">{page}</span>;
+            return <span key={page} aria-current="page" className="min-w-10 p-2 rounded-lg bg-[var(--pine)] text-background font-bold text-center tabular-nums">{page}</span>;
           }
           return (
             <button key={page} className={button} onClick={() => onPageChange(page)} aria-label={`페이지 ${page}`}>

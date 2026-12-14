@@ -32,35 +32,28 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
   relatedCategories.delete(categoryName);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-slate-950">
-      <div className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <Link
-            href="/categories"
-            className="inline-flex items-center text-primary hover:underline mb-4"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            카테고리 목록으로
-          </Link>
+    <div className="site-width pb-16">
+      <div className="page-intro mb-8">
+        <Link href="/categories" className="text-action mb-4">
+          <ArrowLeft size={16} aria-hidden="true" />
+          카테고리 목록으로
+        </Link>
 
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-2">
-            {categoryName}
-          </h1>
-        </div>
-
-        {relatedCategories.size > 0 && (
-          <div className="mb-8">
-            <h2 className="text-lg font-semibold mb-3">관련 카테고리</h2>
-            <div className="flex flex-wrap gap-2">
-              {Array.from(relatedCategories).map(category => (
-                <CategoryTag key={category} category={category} />
-              ))}
-            </div>
-          </div>
-        )}
-
-        <ProductGrid key={categoryName} products={categoryProducts} title="카테고리 상품" />
+        <h1>{categoryName}</h1>
       </div>
+
+      {relatedCategories.size > 0 && (
+        <div className="mb-8">
+          <h2 className="text-lg font-bold mb-3">관련 카테고리</h2>
+          <div className="flex flex-wrap gap-2">
+            {Array.from(relatedCategories).map(category => (
+              <CategoryTag key={category} category={category} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <ProductGrid key={categoryName} products={categoryProducts} title="카테고리 상품" />
     </div>
   );
 }

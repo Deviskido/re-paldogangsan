@@ -2,14 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-.korea-map path { cursor: pointer; transition: fill 150ms ease; }
-.korea-map path:hover, .korea-map path:focus-visible { fill: #10b981; stroke: #022c22; stroke-width: 2.5; outline: none; }
+@font-face {
+  font-family: Pretendard;
+  src: url('/fonts/Pretendard-Regular.subset.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Pretendard;
+  src: url('/fonts/Pretendard-Bold.subset.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+/* Subset of Noto Serif KR for the wordmark and home heading. */
+@font-face {
+  font-family: PaldoTitle;
+  src: url('/fonts/PaldoTitle.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
 
 @layer base {
   :root {
     color-scheme: light;
     --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --foreground: 159 25% 13%;
+    --pine: #0c5b46;
+    --wash: #eff6f2;
+    --land: #badbc8;
+    --coast: #76a58e;
     --card: 0 0% 100%;
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
@@ -19,12 +39,12 @@
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 155 8% 36%;
     --accent: 210 40% 96.1%;
     --accent-foreground: 222.2 47.4% 11.2%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
+    --border: 150 12% 85%;
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
     --radius: 0.5rem;
@@ -32,8 +52,12 @@
 
   .dark {
     color-scheme: dark;
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 160 22% 8%;
+    --foreground: 150 20% 95%;
+    --pine: #8de2be;
+    --wash: #192f29;
+    --land: #325a4c;
+    --coast: #82ad9c;
     --card: 222.2 84% 4.9%;
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
@@ -43,12 +67,12 @@
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted-foreground: 156 12% 72%;
     --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
+    --border: 157 12% 27%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
   }
@@ -60,14 +84,188 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    letter-spacing: -.015em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-underline-offset: 3px;
+    caret-color: var(--pine);
+  }
+  ::selection { background: #b7ead1; color: #10372d; }
+  :focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
+  footer :focus-visible { outline-color: #b7ead1; }
+  button, a, input, select { transition: color .16s, background-color .16s, border-color .16s; }
+  input, select { @apply bg-background; }
+  input::placeholder { @apply text-muted-foreground; }
+  h1, h2, h3, h4 { letter-spacing: -.03em; }
+}
+@layer components {
+  .filter-chip {
+    @apply rounded-full border bg-background px-4 py-2 text-sm font-medium;
+  }
+  .filter-chip:hover {
+    border-color: var(--pine);
+    background: var(--wash);
+  }
+  .filter-chip[aria-pressed="true"] {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: hsl(var(--background));
   }
 }
-@layer base { body { font-family: Arial, "Malgun Gothic", sans-serif; } :focus-visible { outline: 3px solid #059669; outline-offset: 3px; } }
-@layer components { .filter-chip { @apply rounded-full border border-stone-300 bg-white px-4 py-2 text-sm transition-colors hover:border-emerald-700; } .filter-chip[aria-pressed="true"] { @apply bg-emerald-900 text-white border-emerald-900; } }
 
 @layer components {
-  .dark .filter-chip { @apply bg-slate-900 border-slate-600 text-slate-200; }
-  .dark .filter-chip[aria-pressed="true"] { @apply bg-emerald-800 border-emerald-500 text-white; }
+  .site-width { @apply mx-auto w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-[1200px]; }
+  .brand {
+    @apply flex items-center gap-2 text-2xl md:text-[1.7rem] font-bold;
+    font-family: PaldoTitle, serif;
+    color: var(--pine);
+    letter-spacing: -.04em;
+  }
+  .dark .brand img { filter: brightness(1.35) saturate(1.15); }
+  .nav-link {
+    @apply flex items-center gap-2.5 p-3 md:px-0 md:h-[76px] text-muted-foreground;
+  }
+  .nav-link:hover, .nav-link[aria-current] { color: var(--pine); }
+  .nav-link[aria-current] { @apply font-bold; }
+  @media (min-width: 768px) {
+    .nav-link[aria-current] { box-shadow: inset 0 -3px var(--pine); }
+  }
+  .landscape {
+    @apply flex flex-col items-start justify-center rounded-2xl mt-6 px-12 py-10 lg:pl-16;
+    background:
+      linear-gradient(90deg, rgba(255, 232, 189, .88) 0%, rgba(255, 232, 189, .62) 38%, rgba(255, 232, 189, 0) 62%),
+      #ffe8bd url('/images/paldo-landscape.webp') right center / cover no-repeat;
+    color: #143f32;
+    min-height: 20rem;
+  }
+  .landscape h1 {
+    font: 700 2.875rem/1.28 PaldoTitle, serif;
+    letter-spacing: -.04em;
+  }
+  .landscape p { @apply mt-4 text-lg max-w-[34ch]; }
+  .primary-action {
+    @apply inline-flex items-center gap-4 rounded-lg mt-6 py-3 px-5 font-bold text-white;
+    background: #105541;
+  }
+  .primary-action:hover { background: #073e30; }
+  .landscape :focus-visible { outline-color: #105541; }
+  .page-intro { @apply mt-10 md:mt-14; }
+  .page-intro h1 { @apply text-3xl md:text-4xl font-bold; }
+  .page-intro p { @apply mt-3 text-muted-foreground leading-relaxed; }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .landscape {
+      @apply px-8 py-8 min-h-0;
+      background:
+        linear-gradient(90deg, rgba(255, 232, 189, .92) 0%, rgba(255, 232, 189, .78) 48%, rgba(255, 232, 189, 0) 74%),
+        #ffe8bd url('/images/paldo-landscape.webp') right center / cover no-repeat;
+    }
+    .landscape h1 { font-size: 2rem; }
+    .landscape p { @apply text-base; }
+  }
+  @media (max-width: 767px) {
+    .landscape {
+      @apply mt-4 pt-6 px-5 justify-start min-h-0;
+      padding-bottom: 34%;
+      background:
+        linear-gradient(180deg, rgba(255, 232, 189, .94) 0%, rgba(255, 232, 189, .82) 48%, rgba(255, 232, 189, 0) 78%),
+        #ffe8bd url('/images/paldo-landscape.webp') right bottom / 165% auto no-repeat;
+    }
+    .landscape h1 { font-size: 1.75rem; }
+    .landscape p { @apply mt-2 text-sm max-w-[28ch]; }
+    .primary-action { @apply mt-4 text-sm py-3 px-4 gap-2; }
+  }
+
+  .region-explorer {
+    @apply mt-10 grid items-start gap-7 lg:gap-12;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+  #region-heading { @apply scroll-mt-6; }
+  .region-title { @apply flex items-center gap-2 text-2xl lg:text-[1.7rem] font-bold; }
+  .region-title svg, .results-bar span, .text-action { color: var(--pine); }
+  .region-options { @apply mt-5 grid grid-cols-3 sm:grid-cols-6 gap-2; }
+  .region-options button, .more-malls {
+    @apply flex items-center justify-center gap-2 rounded-lg border min-h-12 font-bold;
+  }
+  .region-options button span { @apply text-sm text-muted-foreground font-normal tabular-nums; }
+  .region-options button:hover, .more-malls:hover, .mall-visit:hover {
+    border-color: var(--pine);
+    background: var(--wash);
+  }
+  .region-options button[aria-pressed="true"] {
+    background: var(--pine);
+    border-color: var(--pine);
+    color: hsl(var(--background));
+  }
+  .region-options button[aria-pressed="true"] span { color: inherit; }
+  .more-malls { @apply mt-5 w-full; color: var(--pine); }
+  .map-panel {
+    @apply rounded-2xl p-5 md:sticky md:top-6;
+    background: var(--wash);
+  }
+  .map-panel figcaption { @apply text-xs text-muted-foreground mt-4 text-center; }
+  .korea-map { @apply w-full mx-auto max-h-[490px]; }
+  .korea-map path {
+    fill: var(--land);
+    stroke: var(--coast);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition: fill .16s;
+  }
+  .korea-map path[data-empty=true] { fill: var(--wash); }
+  .korea-map path:hover { fill: var(--coast); }
+  .korea-map path[aria-pressed=true] { fill: var(--pine); }
+  .korea-map path:focus-visible { outline: none; stroke: currentColor; stroke-width: 5; }
+  .map-label { fill: currentColor; cursor: pointer; font-size: 23px; font-weight: 700; }
+  .map-label[data-inline=true] { pointer-events: none; }
+  .map-label line { stroke: currentColor; stroke-width: 1.3; pointer-events: none; }
+  .map-label circle { stroke: var(--wash); stroke-width: 2; }
+  .map-label:hover, .map-label[data-selected=true] { text-decoration: underline; }
+  .map-label[data-selected=true] { fill: var(--pine); }
+  .map-label[data-selected=true][data-inline=true] { fill: hsl(var(--background)); }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .region-explorer .region-options { @apply grid-cols-4; }
+  }
+  @media (max-width: 767px) {
+    .region-explorer { @apply grid-cols-1 gap-5 mt-6; }
+    .korea-map { max-height: 340px; }
+    .map-panel { @apply p-3; }
+    .region-title { @apply text-xl; }
+    .region-title + p { @apply text-sm; }
+  }
+
+  .results-bar { @apply flex items-center justify-between flex-wrap gap-x-3 pb-2 border-b border-current; }
+  .results-bar h3, .results-bar p { @apply text-xl font-bold; }
+  .text-action { @apply inline-flex items-center gap-1.5 text-sm font-bold min-h-11; }
+  .text-action:hover { @apply underline; }
+  .mall-row { @apply flex items-center justify-between border-b gap-3 py-4; }
+  .mall-location { @apply text-sm text-muted-foreground; }
+  .mall-row h4, .mall-card h2 { @apply text-lg font-bold mt-1; }
+  .mall-visit {
+    @apply flex items-center justify-center gap-1.5 px-3 min-h-11 border rounded-lg text-sm shrink-0 font-bold;
+    color: var(--pine);
+  }
+  .mall-card { @apply flex flex-col gap-4 border rounded-xl p-5 transition-colors; }
+  .mall-card:hover { border-color: var(--coast); }
+  .mall-card h2 { @apply text-xl; }
+  .mall-card .mall-visit { @apply mt-auto; }
+  .mall-details { @apply flex flex-col items-start gap-1.5 text-sm text-muted-foreground; }
+  .mall-details a { @apply inline-flex items-center min-h-8; color: var(--pine); }
+  .directory-filters { @apply my-7 grid grid-cols-2 gap-3 md:flex md:flex-wrap md:items-end; }
+  .directory-filters label { @apply text-sm font-bold; }
+  .directory-filters select, .directory-filters input {
+    @apply block w-full min-h-12 border rounded-lg mt-2 px-3.5 text-base font-normal;
+  }
+  .directory-filters .search-field { @apply relative block mt-2; }
+  .directory-filters .search-field input { @apply mt-0 pl-11 pr-3.5; }
+  .directory-filters select:hover, .directory-filters input:hover { border-color: var(--pine); }
+  @media (max-width: 479px) {
+    .mall-row .mall-visit span { @apply sr-only; }
+    .results-bar h3 { @apply text-lg; }
+  }
 }
-.dark .korea-map path[fill="#f1f5f3"] { fill: #334155; }
-.dark .korea-map path:hover, .dark .korea-map path:focus-visible { fill: #10b981; stroke: #a7f3d0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

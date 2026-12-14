@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Home, Search, Tag, Store, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -47,27 +48,24 @@ export default function Navigation() {
         href={href}
         aria-current={active ? 'page' : undefined}
         onClick={() => setMenuOpen(false)}
-        className={`flex items-center gap-3 md:gap-2 p-3 md:py-2 rounded-lg font-medium transition-colors ${
-          active
-            ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-            : 'text-gray-600 hover:bg-gray-50 dark:text-slate-300 dark:hover:bg-slate-800'
-        }`}
+        className="nav-link"
       >
-        <Icon aria-hidden="true" className="h-5 w-5" />
+        <Icon aria-hidden="true" size={19} strokeWidth={1.8} />
         {label}
       </Link>
     );
   });
 
   return (
-    <nav ref={navigation} aria-label="주 메뉴" className="bg-white dark:bg-slate-900 shadow-sm border-b">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between flex-wrap gap-3 py-3">
-          <Link href="/" className="text-2xl font-bold text-blue-600" onClick={() => setMenuOpen(false)}>
+    <nav ref={navigation} aria-label="주 메뉴" className="border-b">
+      <div className="site-width">
+        <div className="flex items-center justify-between gap-3 h-16 md:h-[76px]">
+          <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
+            <Image src="/icon.svg" width={42} height={36} alt="" />
             팔도강산
           </Link>
           <div className="flex items-center gap-1">
-            <div className="hidden md:flex items-center space-x-1">{links}</div>
+            <div className="hidden md:flex items-center gap-7 lg:gap-9 mr-4">{links}</div>
             <ThemeToggle />
             <button
               ref={menuButton}
@@ -76,7 +74,7 @@ export default function Navigation() {
               aria-controls="mobile-navigation"
               aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'}
               onClick={() => setMenuOpen(open => !open)}
-              className="md:hidden rounded-lg p-3 hover:bg-gray-100 dark:hover:bg-slate-800"
+              className="md:hidden rounded-lg p-3 text-muted-foreground hover:text-foreground hover:bg-[var(--wash)]"
             >
               {menuOpen ? <X aria-hidden="true" className="h-6 w-6" /> : <Menu aria-hidden="true" className="h-6 w-6" />}
             </button>

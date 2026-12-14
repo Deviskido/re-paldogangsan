@@ -32,7 +32,7 @@ export default function ThemeToggle() {
     try { localStorage.setItem(storageKey, next ? 'dark' : 'light'); } catch { /* Keep the current session usable. */ }
   }
 
-  return <button type="button" onClick={toggle} aria-label={dark ? '라이트 모드로 전환' : '다크 모드로 전환'} title={dark ? '라이트 모드로 전환' : '다크 모드로 전환'} className="rounded-lg p-3 text-gray-600 hover:bg-gray-100 dark:text-slate-200 dark:hover:bg-slate-800">
+  return <button type="button" onClick={toggle} aria-label={dark ? '라이트 모드로 전환' : '다크 모드로 전환'} title={dark ? '라이트 모드로 전환' : '다크 모드로 전환'} className="rounded-lg p-3 text-muted-foreground hover:text-foreground hover:bg-[var(--wash)]">
     <Moon aria-hidden="true" className="h-5 w-5 dark:hidden" />
     <Sun aria-hidden="true" className="hidden h-5 w-5 dark:block" />
   </button>;
