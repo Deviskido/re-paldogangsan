@@ -2,12 +2,8 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import ProductGrid from '@/components/products/ProductGrid';
 import CategoryTag from '@/components/products/CategoryTag';
-import { Product } from '@/types';
+import { products, categories } from '@/lib/catalog';
 
-// Import sample data for development
-import { products as catalogProducts, categories } from '@/lib/catalog';
-
-// Category slug mapping (URL-friendly to display name)
 const CATEGORY_NAMES: Record<string, string> = {
   'agricultural': '농산물',
   'fruits': '과일',
@@ -23,62 +19,33 @@ const CATEGORY_NAMES: Record<string, string> = {
   'organic': '유기농'
 };
 
-// Reverse mapping for Korean to slug
-const KOREAN_TO_SLUG: Record<string, string> = Object.entries(CATEGORY_NAMES).reduce(
-  (acc, [slug, korean]) => ({ ...acc, [korean]: slug }),
-  {}
-);
-
-export async function generateStaticParams() {
-  // Generate params for all known categories
-  return Array.from(new Set([...Object.keys(CATEGORY_NAMES), ...categories])).map((slug) => ({
-    slug: slug,
-  }));
+export function generateStaticParams() {
+  const slugs = new Set([...Object.keys(CATEGORY_NAMES), ...categories]);
+  return Array.from(slugs, slug => ({ slug }));
 }
 
-export default function CategoryPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const categoryName = CATEGORY_NAMES[params.slug] || decodeURIComponent(params.slug);
-  
-  // Filter products by category
-  const products: Product[] = catalogProducts;
-  const categoryProducts = products.filter(product => 
-    product.categories.includes(categoryName) || 
-    product.categories.some(cat => KOREAN_TO_SLUG[cat] === params.slug)
-  );
-
-  // Get related categories
-  const relatedCategories = new Set<string>();
-  categoryProducts.forEach(product => {
-    product.categories.forEach(cat => {
-      if (cat !== categoryName) {
-        relatedCategories.add(cat);
-      }
-    });
-  });
+export default function CategoryPage({ params }: { params: { slug: string } }) {
+  const { slug } = params;
+  const categoryName = Object.hasOwn(CATEGORY_NAMES, slug) ? CATEGORY_NAMES[slug] : slug;
+  const categoryProducts = products.filter(product => product.categories.includes(categoryName));
+  const relatedCategories = new Set(categoryProducts.flatMap(product => product.categories));
+  relatedCategories.delete(categoryName);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-slate-950">
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <Link 
-            href="/categories" 
+          <Link
+            href="/categories"
             className="inline-flex items-center text-primary hover:underline mb-4"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             카테고리 목록으로
           </Link>
-          
+
           <h1 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mb-2">
             {categoryName}
           </h1>
-          
-          <p className="text-gray-600 dark:text-slate-300">
-            {categoryProducts.length}개 상품
-          </p>
         </div>
 
         {relatedCategories.size > 0 && (
@@ -92,15 +59,7 @@ export default function CategoryPage({
           </div>
         )}
 
-        {categoryProducts.length > 0 ? (
-          <ProductGrid products={categoryProducts} />
-        ) : (
-          <div className="text-center py-12">
-            <p className="text-gray-500 dark:text-slate-400">
-              해당 카테고리에 상품이 없습니다.
-            </p>
-          </div>
-        )}
+        <ProductGrid key={categoryName} products={categoryProducts} title="카테고리 상품" />
       </div>
     </div>
   );

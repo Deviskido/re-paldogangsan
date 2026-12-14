@@ -2,7 +2,7 @@
 
 브라우저에서 공식 PostHog Cloud로 직접 전송한다. 자체 서버나 프록시는 사용하지 않는다. 모바일 웹과 데스크톱 웹에서 같은 이벤트를 보낸다.
 
-## 운영 연결
+## 무료 플랜 연결
 
 1. [PostHog Cloud](https://posthog.com/signup)에서 무료 프로젝트를 만들거나 기존 무료 프로젝트를 선택한다. [요금제](https://posthog.com/pricing)에서 무료 사용량을 확인하고 결제 수단을 등록하거나 유료 플랜을 활성화하지 않는다. 코드에서 조직의 과금 설정을 변경하거나 조회하지 않는다.
 2. [프로젝트 설정](https://app.posthog.com/settings/project)에서 공개 Project Token과 리전을 확인한다. 개인 API 키는 사용하지 않는다.
@@ -32,7 +32,8 @@
 
 ## 대시보드에서 보기
 
-- **이동률** — Funnels에서 `$pageview` 이후 `mall_click`이 발생한 세션 비율을 본다. 첫 단계는 `$pathname`이 `/malls` 또는 `/malls/`인 경우로, 마지막 단계는 `destination = website`로 제한한다. `$device_type`으로 나누면 모바일과 PC를 비교할 수 있다. 외부 사이트의 구매 완료는 측정하지 않는다.
+- **쇼핑몰 이동률** — Funnels에서 `$pageview` 이후 `destination = website`인 `mall_click`이 발생한 세션 비율을 본다. 두 단계의 `$pathname`을 같은 경로로 제한해 홈, 검색, 카테고리와 `/malls/`를 각각 비교한다. 끝 슬래시 유무를 모두 포함한다. `$device_type`으로 모바일과 PC를 구분한다. 판매처의 구매 완료는 측정하지 않는다.
+- **지역 선택 효과** — `region_filter` 다음에 발생한 `mall_click`을 살핀다. `source`가 `map` 또는 `chip`인 경우 같은 화면에서 쇼핑몰을 열 수 있으므로 중간에 `/malls/` 방문을 요구하지 않는다.
 - **인기 쇼핑몰** — Trends에서 `mall_click`을 `mall_name`으로 나누고, 앱 안내 클릭은 별도로 본다. `position`으로 노출 순서에 따른 차이를 살핀다.
 - **검색 개선** — `mall_search` 중 `zero_results = true`인 비율을 확인한다. 검색어 원문은 복원할 수 없다.
 - **수집 확인** — 배포 후 이용 분석을 허용하고 지도 선택, 목록 검색, 판매처 방문을 진행한다. PostHog의 실시간 이벤트 화면에서 같은 순서로 들어오는지 살핀다.

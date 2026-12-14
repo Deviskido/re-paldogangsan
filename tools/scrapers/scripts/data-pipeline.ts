@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-import * as fs from 'fs';
-import * as path from 'path';
+import { runCli } from './cli';
 import { execSync } from 'child_process';
 import runAllScrapers from './run-all';
 import generateJson from './generate-json';
@@ -81,12 +80,14 @@ if (require.main === module) {
     console.log(`
 K-Mall Aggregator Data Pipeline
 
-Usage: npm run pipeline [options]
+Usage: npm run pipeline -- [options]
 
 Options:
   --scrape-only     Run only the scraping step
   --generate-only   Run only JSON generation
   --index-only      Run only search index building
+  --commit          Commit data changes after the full pipeline
+  --push            Push after committing (requires --commit or AUTO_COMMIT)
   --no-commit       Skip Git commit even if AUTO_COMMIT is set
   
 Environment variables:
@@ -96,20 +97,15 @@ Environment variables:
     process.exit(0);
   }
   
-  // Handle individual steps
-  if (args.includes('--scrape-only')) {
-    runAllScrapers().catch(console.error);
-  } else if (args.includes('--generate-only')) {
-    generateJson().catch(console.error);
-  } else if (args.includes('--index-only')) {
-    buildSearchIndex().catch(console.error);
-  } else {
-    // Run full pipeline
-    if (args.includes('--no-commit')) {
-      process.env.AUTO_COMMIT = 'false';
-    }
-    runDataPipeline().catch(console.error);
-  }
+  if (args.includes('--commit')) process.env.AUTO_COMMIT = 'true';
+  if (args.includes('--push')) process.env.AUTO_PUSH = 'true';
+  if (args.includes('--no-commit')) process.env.AUTO_COMMIT = 'false';
+
+  const run = args.includes('--scrape-only') ? runAllScrapers
+    : args.includes('--generate-only') ? generateJson
+    : args.includes('--index-only') ? buildSearchIndex
+    : runDataPipeline;
+  runCli(run);
 }
 
 export default runDataPipeline;

@@ -13,12 +13,17 @@ export interface Filters { q?: string; region?: string; categories?: string[]; m
 export function discover(products: Product[], filters: Filters = {}): Product[] {
   const query = normalize(filters.q || '');
   const consonants = query.length > 0 && Array.from(query).every(char => initials.includes(char));
+  const categories = filters.categories || [];
+  const searchValue = consonants ? toInitials : normalize;
   const result = products.filter(product => {
-    const fields = [product.name, product.mall_name, product.search_text, REGION_NAMES[product.mall_region as Region] || '', ...product.categories];
-    if (query && !fields.some(field => (consonants ? toInitials(field) : normalize(field)).includes(query))) return false;
     if (filters.region && product.mall_region !== filters.region) return false;
-    const categories = filters.categories || [];
-    return !categories.length || (filters.mode === 'AND' ? categories.every(cat => product.categories.includes(cat)) : categories.some(cat => product.categories.includes(cat)));
+    if (categories.length) {
+      const matches = (category: string) => product.categories.includes(category);
+      if (filters.mode === 'AND' ? !categories.every(matches) : !categories.some(matches)) return false;
+    }
+    if (!query) return true;
+    const fields = [product.name, product.mall_name, product.search_text, REGION_NAMES[product.mall_region as Region] || '', ...product.categories];
+    return fields.some(field => searchValue(field).includes(query));
   });
   if (filters.sort === 'price-asc') result.sort((a, b) => a.price - b.price);
   if (filters.sort === 'price-desc') result.sort((a, b) => b.price - a.price);

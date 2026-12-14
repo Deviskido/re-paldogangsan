@@ -1,23 +1,37 @@
 import data from '../../data/catalog.json';
-import type { Product } from '../types/product';
-import type { Mall } from '../types/mall';
 import directory from '../../data/local-government-malls/malls.json';
+import { validateCatalog } from './catalog-validation';
 import { parseMallDirectory } from './mall-directory';
 
-export const products: Product[] = data.products;
-export const isSample = data.mode === 'sample';
-export const updatedAt = data.updated_at;
-// Sample shops belong only to sample products, never to the real directory.
-export const malls = parseMallDirectory(directory).map(mall => {
-  const linkedIds = new Set((data.malls as Mall[]).filter(item => item.id === mall.id || item.engname === mall.engname).map(item => item.id));
-  return { ...mall, product_count: isSample ? 0 : products.filter(product => linkedIds.has(product.mall_id)).length };
-});
+const catalog = validateCatalog(data);
+export const products = catalog.products;
+export const isSample = catalog.mode === 'sample';
+export const updatedAt = catalog.updated_at;
+export const malls = parseMallDirectory(directory);
+
+if (!isSample && products.length) {
+  const byId = new Map(malls.map(mall => [mall.id, mall]));
+  const byName = new Map(malls.map(mall => [mall.engname, mall]));
+  const linked = new Map(catalog.malls.map(({ id, engname }) => [
+    id, byId.get(id) ?? byName.get(engname),
+  ]));
+  for (const product of products) {
+    const mall = linked.get(product.mall_id);
+    if (mall) mall.product_count++;
+  }
+}
+
 export const mallCountsByRegion = malls.reduce<Record<string, number>>((counts, mall) => {
   counts[mall.region] = (counts[mall.region] || 0) + 1;
   return counts;
 }, {});
-export const categories = Array.from(new Set(products.flatMap(product => product.categories))).sort((a, b) => a.localeCompare(b, 'ko'));
-export const categoryCounts = Object.fromEntries(categories.map(category => [category, products.filter(product => product.categories.includes(category)).length]));
-export function safeExternalUrl(value: string): string | undefined {
-  try { const url = new URL(value); return ['http:', 'https:'].includes(url.protocol) ? url.href : undefined; } catch { return undefined; }
+export const regionCount = Object.keys(mallCountsByRegion).length;
+
+const counts = new Map<string, number>();
+for (const product of products) {
+  for (const category of new Set(product.categories)) {
+    counts.set(category, (counts.get(category) ?? 0) + 1);
+  }
 }
+export const categories = Array.from(counts.keys()).sort((a, b) => a.localeCompare(b, 'ko'));
+export const categoryCounts = Object.fromEntries(counts);

@@ -1,3 +1,4 @@
+import { runCli } from './cli';
 import * as fs from 'fs';
 import * as path from 'path';
 import { Product, ProductsData, RegionalProductsData } from '../../../src/types';
@@ -12,9 +13,7 @@ async function generateJson() {
   
   // Create output directories
   [outputDir, byRegionDir].forEach(dir => {
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
+    fs.mkdirSync(dir, { recursive: true });
   });
   
   // Collect all products
@@ -34,6 +33,7 @@ async function generateJson() {
   );
   
   for (const region of regions) {
+    if (!Object.hasOwn(REGION_NAMES, region)) throw new Error(`알 수 없는 지역 폴더: ${region}`);
     const regionDir = path.join(scrapedDir, region);
     const productFiles = fs.readdirSync(regionDir).filter(f => f.endsWith('-products.json'));
     
@@ -49,7 +49,7 @@ async function generateJson() {
         mallsCount[region]++;
         
       } catch (error) {
-        console.error(`  Error reading ${file}:`, error);
+        throw new Error(`Error reading ${file}`, { cause: error });
       }
     }
   }
@@ -90,9 +90,7 @@ async function generateJson() {
   // Generate metadata file
   const metadataPath = path.join(outputDir, 'metadata.json');
   fs.writeFileSync(metadataPath, JSON.stringify({
-    last_updated: new Date().toISOString(),
-    total_products: allProducts.length,
-    total_malls: Object.values(mallsCount).reduce((sum, count) => sum + count, 0),
+    ...allProductsData.metadata,
     regions: Object.entries(productsByRegion).map(([region, products]) => ({
       region,
       name: REGION_NAMES[region as keyof typeof REGION_NAMES],
@@ -106,7 +104,7 @@ async function generateJson() {
 
 // Run if called directly
 if (require.main === module) {
-  generateJson().catch(console.error);
+  runCli(generateJson);
 }
 
 export default generateJson;

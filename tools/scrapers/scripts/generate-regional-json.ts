@@ -1,3 +1,4 @@
+import { runCli } from './cli';
 import * as fs from 'fs';
 import * as path from 'path';
 import { Product, ProductsData } from '../../../src/types';
@@ -77,5 +78,5 @@ export async function generateRegionalJSON() {
 
 // Run if called directly
 if (require.main === module) {
-  generateRegionalJSON().catch(console.error);
+  runCli(generateRegionalJSON);
 }

@@ -1,17 +1,19 @@
 # 팔도강산
 
-전국 지역 쇼핑몰을 찾아보는 Next.js 정적 웹사이트입니다. [쇼핑몰 목록과 조사 기준](data/local-government-malls/README.md)을 참고하세요. 상품 카탈로그는 실제 상품을 가져오기 전까지 비어 있습니다.
+지자체와 공공기관이 운영하거나 소개한 지역 쇼핑몰을 모은 Next.js 정적 사이트입니다. [홈 지도](https://re-paldogangsan-ruddy.vercel.app/)에서 지역을 누르면 같은 페이지에 쇼핑몰이 표시됩니다. [쇼핑몰 목록](https://re-paldogangsan-ruddy.vercel.app/malls/)에서는 이름과 시·군·구로 검색할 수 있습니다.
 
-## 실행
+[2026-12-14 조사 목록](data/local-government-malls/README.md)에는 17개 지역의 쇼핑몰 132곳이 있습니다. 상품 카탈로그는 비어 있으며 상품 등록 전에는 상품 검색과 정렬을 숨깁니다. 주문과 결제는 각 판매처에서 진행합니다.
 
-Node.js 22 환경에서 다음 명령을 실행합니다.
+## 로컬 실행
+
+Node.js 22 환경에서 프로젝트 루트로 이동해 실행합니다.
 
 ~~~sh
 npm ci
 npm run dev
 ~~~
 
-브라우저에서 http://localhost:3000 을 엽니다.
+[로컬 사이트](http://localhost:3000/)를 엽니다. 환경 변수 없이도 탐색할 수 있습니다. 선택적으로 [PostHog Cloud 무료 플랜](docs/analytics.md)을 연결할 수 있습니다.
 
 ## 검사와 빌드
 
@@ -22,26 +24,19 @@ npm run lint
 npm run build
 ~~~
 
-정적 빌드 결과는 out/에 생성됩니다. 앱 코드는 src/, 데이터는 data/, 관리 CLI는 scripts/, 수집기 골격은 tools/scrapers/에 있습니다. 현재 미사용 구현은 legacy/에 보존했습니다.
+정적 결과물은 `out/`에 생성됩니다. `npm start`는 개발 서버를 실행합니다.
 
-## 데이터 갱신
+## 데이터 변경
 
-쇼핑몰 목록은 `data/local-government-malls/malls.json`을 수정합니다. 상품은 다음 명령으로 검증 후 가져옵니다.
-
-~~~sh
-npm run data:import -- path/to/catalog.json
-npm run build
-~~~
-
-카탈로그의 mode는 sample 또는 live입니다. live 상품을 주소 목록에 연결할 때 몰 ID를 directory-원본숫자ID로 지정하거나 engname을 원본과 일치시키세요. 샘플 상품은 실제 몰에 합산하지 않습니다. 실제 수집기와 문의 서버는 미구현입니다.
+- 쇼핑몰을 추가하거나 수정할 때는 [목록 원본](data/local-government-malls/malls.json)과 [지역별 표](data/local-government-malls/README.md)를 함께 갱신합니다.
+- 상품을 가져올 때는 [데이터 규칙](data/README.md)을 확인하고 `npm run data:import -- path/to/catalog.json`을 실행합니다. 이 명령은 기존 카탈로그 전체를 교체합니다.
+- 데이터 변경 후 검사와 빌드를 다시 실행합니다. 자동 상품 수집과 문의 접수는 아직 제공하지 않습니다.
 
 ## 문서
 
 - [구현 명세](명세.md)
-- [폴더 구조 및 기존 폴더 검토](docs/structure.md)
-- [전체 파일 이동 기록](docs/file-moves.json)
-- [데이터 구조와 출처](data/README.md)
+- [코드와 폴더 구조](docs/structure.md)
 - [정적 배포](docs/deployment.md)
-- [PostHog Cloud 무료 플랜 연결과 행동 분석](docs/analytics.md)
-- [수집기 골격](tools/scrapers/README.md)
+- [이용 분석 설정과 이벤트](docs/analytics.md)
+- [수집기 개발 도구](tools/scrapers/README.md)
 - [이전 구현 보관](legacy/README.md)

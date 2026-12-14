@@ -1,13 +1,12 @@
 import type { Product } from '../types/product';
-import type { Mall } from '../types/mall';
-import { REGION_NAMES } from '../types/mall';
+import { REGION_NAMES, type Mall } from '../types/mall';
+import { safeExternalUrl } from './external-url';
 
 export interface Catalog { mode: 'sample' | 'live'; updated_at: string; products: Product[]; malls: Mall[] }
 function check(condition: unknown, message: string): asserts condition { if (!condition) throw new Error(message); }
 function object(value: unknown): asserts value is Record<string, unknown> { check(value && typeof value === 'object' && !Array.isArray(value), '객체가 필요합니다'); }
 function date(value: unknown) { return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(value) && Number.isFinite(Date.parse(value)); }
-function url(value: unknown) { try { return typeof value === 'string' && ['http:', 'https:'].includes(new URL(value).protocol); } catch { return false; } }
-function image(value: unknown) { return typeof value === 'string' && (/^\/(?!\/)/.test(value) || url(value)); }
+function image(value: unknown) { return typeof value === 'string' && (/^\/(?![\/\\])/.test(value) || safeExternalUrl(value)); }
 function strings(value: unknown) { return Array.isArray(value) && value.every(item => typeof item === 'string' && item.trim()); }
 function textFields(value: Record<string, unknown>, fields: string[]) { for (const field of fields) check(typeof value[field] === 'string' && (value[field] as string).trim(), `${field}: 비어 있지 않은 문자열이 필요합니다`); }
 export function validateCatalog(input: unknown): Catalog {
@@ -20,7 +19,7 @@ export function validateCatalog(input: unknown): Catalog {
     object(mall); textFields(mall, ['id', 'name', 'engname', 'region']);
     check(!mallIds.has(mall.id as string), '중복 쇼핑몰 ID');
     check(Object.hasOwn(REGION_NAMES, mall.region as string), '쇼핑몰 지역 오류');
-    check(url(mall.url), '쇼핑몰 URL 오류');
+    check(safeExternalUrl(mall.url), '쇼핑몰 URL 오류');
     check(date(mall.last_updated), '쇼핑몰 날짜 오류');
     check(['active', 'inactive', 'error'].includes(mall.status as string), '쇼핑몰 상태 오류');
     check(Number.isInteger(mall.product_count) && (mall.product_count as number) >= 0, '쇼핑몰 상품 수 오류');
@@ -37,7 +36,7 @@ export function validateCatalog(input: unknown): Catalog {
     check(mallIds.has(product.mall_id as string), '연결된 쇼핑몰이 없습니다');
     check(mallIds.get(product.mall_id as string) === product.mall_region, '쇼핑몰 지역 불일치');
     check(typeof product.price === 'number' && Number.isFinite(product.price) && product.price >= 0, '가격 오류');
-    check(url(product.product_url) && image(product.image_url), '상품 URL 오류');
+    check(safeExternalUrl(product.product_url) && image(product.image_url), '상품 URL 오류');
     check(strings(product.categories), '상품 카테고리 오류');
     check(date(product.created_at), '상품 날짜 오류');
   }

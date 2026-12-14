@@ -1,3 +1,4 @@
+import { runCli } from './cli';
 import * as fs from 'fs';
 import * as path from 'path';
 import { ScraperResult } from '../base/interfaces';
@@ -54,6 +55,10 @@ async function runAllScrapers() {
     }
   }
   
+  if (!results.length) {
+    throw new Error('수집 결과가 없습니다. tools/scrapers/malls 아래의 수집기와 실행 로그를 확인하세요.');
+  }
+
   // Summary
   const totalTime = (Date.now() - startTime) / 1000;
   const totalProducts = results.reduce((sum, r) => sum + r.products.length, 0);
@@ -66,6 +71,7 @@ async function runAllScrapers() {
   
   // Save summary
   const summaryPath = path.join(process.cwd(), 'data', 'scraped', 'summary.json');
+  fs.mkdirSync(path.dirname(summaryPath), { recursive: true });
   fs.writeFileSync(summaryPath, JSON.stringify({
     timestamp: new Date().toISOString(),
     duration: totalTime,
@@ -85,7 +91,7 @@ async function runAllScrapers() {
 
 // Run if called directly
 if (require.main === module) {
-  runAllScrapers().catch(console.error);
+  runCli(runAllScrapers);
 }
 
 export default runAllScrapers;

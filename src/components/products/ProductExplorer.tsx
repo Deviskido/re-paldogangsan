@@ -1,52 +1,50 @@
 'use client';
 
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { products, malls, mallCountsByRegion, categories, categoryCounts, isSample, updatedAt } from '@/lib/catalog';
+import { Suspense } from 'react';
+import { useExplorerFilters } from '../useExplorerFilters';
+import { products, malls, mallCountsByRegion, regionCount, categories, categoryCounts, isSample, updatedAt } from '@/lib/catalog';
 import RegionalMalls from '../malls/RegionalMalls';
 import { discover } from '@/lib/discovery';
-import { REGION_NAMES, type Region } from '@/types/mall';
+import { REGION_NAMES } from '@/types/mall';
 import ProductGrid from './ProductGrid';
 import KoreaMap from '../maps/KoreaMap';
 import { track } from '@/lib/analytics';
 import { useSearchAnalytics } from '../useSearchAnalytics';
 
-export default function ProductExplorer({ home = false, title = '상품 찾기' }: { home?: boolean; title?: string }) {
-  const searchParams = useSearchParams();
-  const params = new URLSearchParams(searchParams?.toString() || '');
-  const router = useRouter();
-  const pathname = usePathname() || '/';
+interface ExplorerProps {
+  home?: boolean;
+  title?: string;
+}
+
+export default function ProductExplorer(props: ExplorerProps) {
+  return (
+    <Suspense fallback={<p className="p-12" role="status">목록을 준비하고 있습니다…</p>}>
+      <ExplorerContent {...props} />
+    </Suspense>
+  );
+}
+
+function ExplorerContent({ home, title }: ExplorerProps) {
+  const { params, region, selectRegion, update, reset } = useExplorerFilters();
   const query = params.get('q') || '';
-  const regionParam = params.get('region') || '';
-  const region = Object.hasOwn(REGION_NAMES, regionParam) ? regionParam as Region : '';
   const selected = params.getAll('category');
   const mode = params.get('mode') === 'AND' ? 'AND' : 'OR';
   const sort = params.get('sort') || 'relevance';
   const results = discover(products, { q: query, region, categories: selected, mode, sort });
   useSearchAnalytics('product_search', products.length ? query : '', results.length);
-  function selectRegion(code: string, source: 'map' | 'chip') {
-    const value = region === code ? '' : code;
-    if (region !== value) track('region_filter', { region: value || 'all', source });
-    update('region', value);
-  }
-  function update(key: string, value: string) {
-    const next = new URLSearchParams(params.toString());
-    if (value) next.set(key, value); else next.delete(key);
-    router.push(`${pathname}?${next}`, { scroll: false });
-  }
   function toggle(category: string) {
-    track('category_click', { category, selected: !selected.includes(category) });
-    const next = new URLSearchParams(params.toString());
-    next.delete('category');
-    (selected.includes(category) ? selected.filter(item => item !== category) : [...selected, category]).forEach(item => next.append('category', item));
-    router.push(`${pathname}?${next}`, { scroll: false });
+    const adding = !selected.includes(category);
+    track('category_click', { category, selected: adding });
+    update('category', adding ? [...selected, category] : selected.filter(item => item !== category));
   }
+
   return <div className="bg-stone-50 dark:bg-slate-950 min-h-screen">
     <header className="bg-emerald-950 text-white px-5 py-14">
       <div className="max-w-6xl mx-auto">
         <p className="text-emerald-200 mb-4 tracking-widest text-sm">PALDOGANGSAN · 우리 지역의 발견</p>
         <h1 className="text-3xl sm:text-5xl font-bold leading-tight">{home ? <>팔도의 좋은 것들을,<br />한 곳에서 만나보세요.</> : title}</h1>
         <p className="mt-5 text-emerald-100">지역별 쇼핑몰을 둘러보고 판매처에서 상품을 확인하세요.</p>
-        <p className="mt-6 text-sm">쇼핑몰 주소 {malls.length}개 · {isSample ? '샘플 ' : ''}상품 {products.length}개 · 전국 17개 시·도 탐색</p>
+        <p className="mt-6 text-sm">쇼핑몰 주소 {malls.length}개 · {isSample ? '샘플 ' : ''}상품 {products.length}개 · 전국 {regionCount}개 시·도 탐색</p>
         <a href="#region-heading" className="inline-block mt-4 underline">지역별 쇼핑몰 둘러보기 ↓</a>
       </div>
     </header>
@@ -62,7 +60,6 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
         {home && <KoreaMap
           selectedRegion={region}
           mallCounts={mallCountsByRegion}
-          productCounts={Object.fromEntries(Object.keys(REGION_NAMES).map(code => [code, products.filter(product => product.mall_region === code).length]))}
           onRegionClick={code => selectRegion(code, 'map')}
         />}
         <div className="flex flex-wrap gap-2">
@@ -79,7 +76,7 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
       <div className="flex flex-wrap items-center gap-4 mt-6">
         <label>선택 카테고리 <select className="border rounded-lg p-2 bg-white dark:bg-slate-900" value={mode} onChange={event => update('mode', event.target.value)}><option value="OR">하나라도 포함</option><option value="AND">모두 포함</option></select></label>
         <label>정렬 <select className="border rounded-lg p-2 bg-white dark:bg-slate-900" value={sort} onChange={event => update('sort', event.target.value)}><option value="relevance">기본순</option><option value="price-asc">낮은 가격순</option><option value="price-desc">높은 가격순</option><option value="newest">최신순</option></select></label>
-        <button className="underline text-sm" onClick={() => router.push(pathname, { scroll: false })}>조건 초기화</button>
+        <button className="underline text-sm" onClick={reset}>조건 초기화</button>
       </div>
       <div aria-live="polite"><ProductGrid key={params.toString()} products={results} title="찾은 상품" /></div>
       </>}

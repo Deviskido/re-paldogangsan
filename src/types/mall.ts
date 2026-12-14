@@ -23,26 +23,7 @@ export interface MallsData {
   malls: Mall[];
 }
 
-export type Region = 
-  | 'seoul'
-  | 'busan'
-  | 'daegu'
-  | 'incheon'
-  | 'gwangju'
-  | 'daejeon'
-  | 'ulsan'
-  | 'sejong'
-  | 'gyeonggi'
-  | 'gangwon'
-  | 'chungbuk'
-  | 'chungnam'
-  | 'jeonbuk'
-  | 'jeonnam'
-  | 'gyeongbuk'
-  | 'gyeongnam'
-  | 'jeju';
-
-export const REGION_NAMES: Record<Region, string> = {
+export const REGION_NAMES = {
   seoul: '서울특별시',
   busan: '부산광역시',
   daegu: '대구광역시',
@@ -61,3 +42,5 @@ export const REGION_NAMES: Record<Region, string> = {
   gyeongnam: '경상남도',
   jeju: '제주특별자치도'
 };
+
+export type Region = keyof typeof REGION_NAMES;

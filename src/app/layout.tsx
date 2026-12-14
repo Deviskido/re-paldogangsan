@@ -4,11 +4,9 @@ import Navigation from '@/components/layout/Navigation'
 import Footer from '@/components/layout/Footer'
 import '../styles/globals.css'
 
-
-
 export const metadata: Metadata = {
   title: '팔도강산 - 지역의 좋은 것을 발견하세요',
-  description: '지역 쇼핑몰 상품을 검색하고 지역과 카테고리로 둘러보세요',
+  description: '전국 지자체와 공공기관이 운영하거나 소개한 쇼핑몰을 지도와 지역별 목록에서 찾아보세요.',
   icons: {
     icon: '/icon.svg',
     shortcut: '/icon.svg',

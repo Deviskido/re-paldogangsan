@@ -1,9 +1,7 @@
 import type { DirectoryMall } from '@/lib/mall-directory';
 import { REGION_NAMES } from '@/types/mall';
-import { safeExternalUrl } from '@/lib/catalog';
 import { track } from '@/lib/analytics';
 export default function MallCard({ mall, position, compact = false }: { mall: DirectoryMall; position: number; compact?: boolean }) {
-  const href = safeExternalUrl(mall.url);
   const Heading = compact ? 'h3' : 'h2';
   function trackVisit() {
     track('mall_click', {
@@ -20,6 +18,6 @@ export default function MallCard({ mall, position, compact = false }: { mall: Di
     </>}
     {(mall.app || !compact) && <p className="text-sm text-gray-500 dark:text-slate-400 break-all">{mall.app ? `${mall.app} 앱에서 이용` : mall.url}</p>}
     {!compact && !mall.app && <a className="text-sm underline" href={mall.source_urls[0]} target="_blank" rel="noopener noreferrer">출처 보기 ↗</a>}
-    {href && <a href={href} onClick={trackVisit} target="_blank" rel="noopener noreferrer" className="mt-auto block rounded-lg bg-emerald-900 text-white text-center p-3">{mall.app ? '이용 안내 보기' : '쇼핑몰 방문하기'} ↗</a>}
+    <a href={mall.url} onClick={trackVisit} target="_blank" rel="noopener noreferrer" className="mt-auto block rounded-lg bg-emerald-900 text-white text-center p-3">{mall.app ? '이용 안내 보기' : '쇼핑몰 방문하기'} ↗</a>
   </article>;
 }

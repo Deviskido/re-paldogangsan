@@ -1,3 +1,4 @@
+import { runCli } from './cli';
 import * as fs from 'fs';
 import * as path from 'path';
 import { Product, SearchIndex } from '../../../src/types';
@@ -49,8 +50,7 @@ async function buildSearchIndex() {
   
   // Read all products
   if (!fs.existsSync(productsPath)) {
-    console.error('❌ all-products.json not found. Run generate-json first.');
-    return;
+    throw new Error('all-products.json not found. Run generate-json first.');
   }
   
   const productsData = JSON.parse(fs.readFileSync(productsPath, 'utf-8'));
@@ -154,7 +154,7 @@ async function buildSearchIndex() {
 
 // Run if called directly
 if (require.main === module) {
-  buildSearchIndex().catch(console.error);
+  runCli(buildSearchIndex);
 }
 
 export default buildSearchIndex;
