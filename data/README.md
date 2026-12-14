@@ -34,7 +34,7 @@ npm run malls:check -- --write
 npm test
 ~~~
 
-현재 예약 실행은 활성화되지 않았다. 위 명령으로 상태를 갱신하고 테스트 후 상태 파일을 커밋해 푸시한다. Vercel 배포가 완료되면 화면에 반영된다.
+[GitHub Actions](../.github/workflows/mall-availability.yml)는 매일 한국 시간 오전 6시 17분에 실행하도록 설정했다. `main`에서 수동 실행도 가능하다. 점검 결과가 달라지면 테스트 통과 후 상태 파일만 커밋하고 푸시한다. GitHub Actions 쓰기 권한과 `main` 푸시가 허용되어야 하며, Vercel 배포가 완료되면 화면에 반영된다. 구조가 바뀐 페이지나 접속 제한으로 자동 복구가 어려운 경우 실행 로그를 확인한다.
 
 ## 상품 카탈로그
 
