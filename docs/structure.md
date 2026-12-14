@@ -17,8 +17,9 @@
 
 1. [쇼핑몰 JSON](../data/local-government-malls/malls.json)은 `src/lib/mall-directory.ts`에서 지역 코드를 변환하고 중복과 필수 항목을 검사한다.
 2. [상품 JSON](../data/catalog.json)은 `src/lib/catalog-validation.ts`에서 검증한다. 두 검증기는 `src/lib/external-url.ts`를 공유한다.
-3. `src/lib/catalog.ts`가 상품을 쇼핑몰에 연결하고 지역별 쇼핑몰 수와 카테고리별 상품 수를 계산한다. 상품 검색·필터·정렬은 `src/lib/discovery.ts`가 담당한다.
-4. `scripts/import-catalog.ts`는 상품 카탈로그를 교체한다. [수집기 개발 도구](../tools/scrapers/README.md)의 출력은 별도로 관리한다.
+3. `src/lib/catalog.ts`가 [접속 상태](../data/local-government-malls/availability.json)를 적용해 비공개 몰과 연결 상품을 제외하고 지역별 쇼핑몰 수와 카테고리별 상품 수를 계산한다. 상품 검색·필터·정렬은 `src/lib/discovery.ts`가 담당한다.
+4. `scripts/check-malls.ts`와 `scripts/mall-probe.ts`는 웹사이트와 별도로 [접속 상태를 확인하고 갱신](../data/README.md#접속-상태와-공개-기준)한다.
+5. `scripts/import-catalog.ts`는 상품 카탈로그를 교체한다. [수집기 개발 도구](../tools/scrapers/README.md)의 출력은 별도로 관리한다.
 
 ## 실행과 유지보수
 

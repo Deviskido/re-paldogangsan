@@ -1,0 +1,79 @@
+[
+  {
+    "id": 5,
+    "name": "착착착",
+    "state": "hidden",
+    "reason": "쇼핑몰 내용 없이 외부 이동 스크립트만 표시",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 6,
+    "name": "오산함께장터",
+    "state": "hidden",
+    "reason": "DNS 조회 실패",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 7,
+    "name": "광명가치몰",
+    "state": "hidden",
+    "reason": "HTTP 404",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 39,
+    "name": "진안고원몰",
+    "state": "hidden",
+    "reason": "DNS 조회 실패",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 44,
+    "name": "해가람몰",
+    "state": "hidden",
+    "reason": "쇼핑몰 내용 없이 임시 도메인으로 이동",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 47,
+    "name": "해피굿팜",
+    "state": "hidden",
+    "reason": "도메인 판매 페이지로 이동",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 55,
+    "name": "완도청정마켓",
+    "state": "hidden",
+    "reason": "DNS 조회 실패",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 95,
+    "name": "아산맑은물",
+    "state": "hidden",
+    "reason": "사용자 접속 불가 제보로 수동 비공개",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 122,
+    "name": "거제몰",
+    "state": "hidden",
+    "reason": "사용자 접속 불가 제보로 수동 비공개",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 124,
+    "name": "고흥몰",
+    "state": "hidden",
+    "reason": "인증서와 도메인 불일치",
+    "since": "2026-12-14"
+  },
+  {
+    "id": 132,
+    "name": "서귀포in정",
+    "state": "hidden",
+    "reason": "연결 거부",
+    "since": "2026-12-14"
+  }
+]
