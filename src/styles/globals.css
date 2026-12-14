@@ -118,7 +118,7 @@
   .site-width { @apply mx-auto w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-[1200px]; }
   .brand {
     @apply flex items-center gap-2 text-2xl md:text-[1.7rem] font-bold;
-    font-family: PaldoTitle, serif;
+    font-family: PaldoTitle, Pretendard, serif;
     color: var(--pine);
     letter-spacing: -.04em;
   }
@@ -140,7 +140,7 @@
     min-height: 20rem;
   }
   .landscape h1 {
-    font: 700 2.875rem/1.28 PaldoTitle, serif;
+    font: 700 2.875rem/1.28 PaldoTitle, Pretendard, serif;
     letter-spacing: -.04em;
   }
   .landscape p { @apply mt-4 text-lg max-w-[34ch]; }

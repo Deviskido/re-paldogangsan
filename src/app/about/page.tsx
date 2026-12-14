@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { products, malls, isSample } from '@/lib/catalog';
+import { BRAND } from '@/config/brand';
 
 export default function AboutPage() {
   return (
     <div className="site-width pb-16">
       <div className="max-w-3xl space-y-6">
         <header className="page-intro">
-          <h1>지역의 좋은 것을 잇는 팔도강산</h1>
+          <h1>지역의 좋은 것을 잇는 {BRAND.name}</h1>
           <p>지자체와 공공기관이 운영하거나 소개한 쇼핑몰 {malls.length}곳을 모았습니다.</p>
         </header>
         <section className="space-y-3 pt-2">

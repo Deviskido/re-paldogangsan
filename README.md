@@ -1,4 +1,4 @@
-# 팔도강산
+# 팔도마트
 
 지자체와 공공기관이 운영하거나 소개한 지역 쇼핑몰을 모은 Next.js 정적 사이트입니다. [홈 지도](https://re-paldogangsan-ruddy.vercel.app/)에서 지역을 누르면 같은 페이지에 쇼핑몰이 표시됩니다. [쇼핑몰 목록](https://re-paldogangsan-ruddy.vercel.app/malls/)에서는 이름과 시·군·구로 검색할 수 있습니다.
 
@@ -26,8 +26,9 @@ npm run build
 
 정적 결과물은 `out/`에 생성됩니다. `npm start`는 개발 서버를 실행합니다.
 
-## 데이터 변경
+## 데이터 및 상호명 변경
 
+- 상호명을 변경할 때는 [브랜드 설정](src/config/brand.ts)의 `BRAND.name`만 수정하고 `npm run brand:sync`를 실행하면 문서 제목과 타이틀 폰트 서브셋까지 한 번에 갱신됩니다.
 - 쇼핑몰을 추가하거나 수정할 때는 [목록 원본](data/local-government-malls/malls.json)과 [지역별 표](data/local-government-malls/README.md)를 함께 갱신합니다.
 - 상품을 가져올 때는 [데이터 규칙](data/README.md)을 확인하고 `npm run data:import -- path/to/catalog.json`을 실행합니다. 이 명령은 기존 카탈로그 전체를 교체합니다.
 - 데이터 변경 후 검사와 빌드를 다시 실행합니다. 자동 상품 수집과 문의 접수는 아직 제공하지 않습니다.

@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
+import { BRAND } from '@/config/brand';
 
-const storageKey = 'paldogangsan-theme';
+const storageKey = BRAND.storageKeys.theme;
 
 export default function ThemeToggle() {
   const [dark, setDark] = useState(false);

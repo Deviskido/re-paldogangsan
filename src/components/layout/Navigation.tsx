@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Home, Search, Tag, Store, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
+import { BRAND } from '@/config/brand';
 
 const navItems = [
   { href: '/', label: '홈', icon: Home },
@@ -62,7 +63,7 @@ export default function Navigation() {
         <div className="flex items-center justify-between gap-3 h-16 md:h-[76px]">
           <Link href="/" className="brand" onClick={() => setMenuOpen(false)}>
             <Image src="/icon.svg" width={42} height={36} alt="" />
-            팔도강산
+            {BRAND.name}
           </Link>
           <div className="flex items-center gap-1">
             <div className="hidden md:flex items-center gap-7 lg:gap-9 mr-4">{links}</div>

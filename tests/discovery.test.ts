@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { discover, toInitials } from '../src/lib/discovery';
 import { validateCatalog } from '../src/lib/catalog-validation';
+import { BRAND, BRAND_META_TITLE, withSubject, withTopic } from '../src/config/brand';
 
 // Search examples stay local to this test, independent of the published inventory.
 const updated_at = '2026-01-01T00:00:00Z';
@@ -41,4 +42,10 @@ for (const change of [
   (c: any) => { c.malls[0].region = 'invalid'; },
   (c: any) => { c.products[0].categories = [1]; },
 ]) { const copy = structuredClone(data); change(copy); assert.throws(() => validateCatalog(copy)); }
-console.log('검색·복합 필터·정렬·초성·데이터 검증 회귀 테스트 통과');
+assert.equal(BRAND.name.trim().length > 0, true);
+assert.equal(BRAND_META_TITLE, `${BRAND.name} - ${BRAND.metaSubtitle}`);
+assert.equal(withTopic('팔도마트'), '팔도마트는');
+assert.equal(withTopic('팔도몰'), '팔도몰은');
+assert.equal(withSubject('팔도마트'), '팔도마트가');
+assert.equal(withSubject('팔도시장'), '팔도시장이');
+console.log('검색·복합 필터·정렬·초성·데이터·브랜드 검증 회귀 테스트 통과');

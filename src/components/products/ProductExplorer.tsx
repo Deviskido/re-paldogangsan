@@ -11,6 +11,7 @@ import ProductGrid from './ProductGrid';
 import KoreaMap from '../maps/KoreaMap';
 import { track } from '@/lib/analytics';
 import { useSearchAnalytics } from '../useSearchAnalytics';
+import { BRAND } from '@/config/brand';
 
 interface ExplorerProps {
   home?: boolean;
@@ -42,7 +43,7 @@ function ExplorerContent({ home, title }: ExplorerProps) {
   return <div className="site-width pb-16">
     {home ? (
       <header className="landscape">
-        <h1>팔도의 좋은 것들을,<br />한 곳에서 만나보세요.</h1>
+        <h1>{BRAND.heroHeadline[0]}<br />{BRAND.heroHeadline[1]}</h1>
         <p>전국 {regionCount}개 시·도, 지역 쇼핑몰 {malls.length}곳을 둘러보세요.</p>
         <a href="#region-heading" className="primary-action">
           지역별 쇼핑몰 둘러보기 <ArrowDown aria-hidden="true" size={18} />

@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { analyticsConfigured, setAnalyticsEnabled, track } from '@/lib/analytics';
+import { BRAND } from '@/config/brand';
 
-const storageKey = 'paldogangsan-analytics';
+const storageKey = BRAND.storageKeys.analytics;
 type Choice = 'allow' | 'deny' | null;
 
 export default function AnalyticsSettings() {
