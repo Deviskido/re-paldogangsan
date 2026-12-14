@@ -1,10 +1,12 @@
+import { BRAND_MARK_VERSION } from './brand-mark';
+
 /**
- * 브랜드(상호명) 단일 관리 설정.
+ * 브랜드(상호명·로고·파비콘) 단일 관리 설정.
  *
- * 상호명을 변경하려면 아래 `BRAND.name` 값만 수정하세요.
- * - 앱의 모든 화면(네비게이션, 푸터, 메타데이터, 소개/문의 페이지, 한국어 조사)에 자동 반영됩니다.
- * - 문서(README.md, 명세.md)와 타이틀 폰트 서브셋(public/fonts/PaldoTitle.woff2)까지
- *   한 번에 동기화하려면 `npm run brand:sync`를 실행하세요.
+ * - 상호명을 변경하려면 아래 `BRAND.name` 값을 수정하세요.
+ * - 로고·파비콘 모양과 색상을 변경하려면 `src/config/brand-mark.ts`를 수정하세요.
+ * - 문서(README.md, 명세.md), 파비콘/로고 파일(public/icon.svg, favicon.ico, apple-touch-icon.png),
+ *   타이틀 폰트 서브셋(public/fonts/PaldoTitle.woff2)을 한 번에 동기화하려면 `npm run brand:sync`를 실행하세요.
  */
 export const BRAND = {
   name: '팔도마트',
@@ -23,6 +25,21 @@ export const BRAND = {
 } as const;
 
 export const BRAND_META_TITLE = `${BRAND.name} - ${BRAND.metaSubtitle}`;
+
+export const BRAND_ASSETS = {
+  iconSvg: `/icon.svg?v=${BRAND_MARK_VERSION}`,
+  faviconIco: `/favicon.ico?v=${BRAND_MARK_VERSION}`,
+  appleTouchIcon: `/apple-touch-icon.png?v=${BRAND_MARK_VERSION}`,
+} as const;
+
+export const BRAND_ICONS = {
+  icon: [
+    { url: BRAND_ASSETS.faviconIco, sizes: '32x32', type: 'image/x-icon' },
+    { url: BRAND_ASSETS.iconSvg, type: 'image/svg+xml' },
+  ],
+  shortcut: [{ url: BRAND_ASSETS.faviconIco, type: 'image/x-icon' }],
+  apple: [{ url: BRAND_ASSETS.appleTouchIcon, sizes: '180x180', type: 'image/png' }],
+};
 
 function hasFinalConsonant(text: string): boolean {
   const trimmed = text.trim();

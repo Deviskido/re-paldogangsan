@@ -117,12 +117,11 @@
 @layer components {
   .site-width { @apply mx-auto w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-[1200px]; }
   .brand {
-    @apply flex items-center gap-2 text-2xl md:text-[1.7rem] font-bold;
+    @apply flex items-center gap-2.5 text-2xl md:text-[1.7rem] font-bold;
     font-family: PaldoTitle, Pretendard, serif;
     color: var(--pine);
     letter-spacing: -.04em;
   }
-  .dark .brand img { filter: brightness(1.35) saturate(1.15); }
   .nav-link {
     @apply flex items-center gap-2.5 p-3 md:px-0 md:h-[76px] text-muted-foreground;
   }

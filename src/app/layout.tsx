@@ -2,17 +2,13 @@ import type { Metadata } from 'next'
 
 import Navigation from '@/components/layout/Navigation'
 import Footer from '@/components/layout/Footer'
-import { BRAND, BRAND_META_TITLE } from '@/config/brand'
+import { BRAND, BRAND_ICONS, BRAND_META_TITLE } from '@/config/brand'
 import '../styles/globals.css'
 
 export const metadata: Metadata = {
   title: BRAND_META_TITLE,
   description: BRAND.description,
-  icons: {
-    icon: '/icon.svg',
-    shortcut: '/icon.svg',
-    apple: '/icon.svg',
-  },
+  icons: BRAND_ICONS,
 }
 
 export default function RootLayout({

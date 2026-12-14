@@ -1,8 +1,22 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { BRAND } from '../src/config/brand';
+import { renderBrandMarkSvg } from '../src/config/brand-mark';
+import { renderBrandFaviconIco, renderBrandMarkPng } from './brand-icon-rasterizer';
 
 const root = resolve(__dirname, '..');
+
+function writeIfChanged(relativePath: string, data: Buffer | string, label: string) {
+  const filePath = resolve(root, relativePath);
+  const next = typeof data === 'string' ? Buffer.from(data, 'utf8') : data;
+  const current = existsSync(filePath) ? readFileSync(filePath) : null;
+  if (current && current.equals(next)) {
+    console.log(`Up to date: ${relativePath}`);
+    return;
+  }
+  writeFileSync(filePath, next);
+  console.log(`Updated ${relativePath} (${label})`);
+}
 
 function syncHeading(relativePath: string, suffix = '') {
   const filePath = resolve(root, relativePath);
@@ -15,6 +29,17 @@ function syncHeading(relativePath: string, suffix = '') {
   } else {
     console.log(`Up to date: ${relativePath}`);
   }
+}
+
+function syncBrandIcons() {
+  const svg = renderBrandMarkSvg();
+  writeIfChanged('public/icon.svg', svg, `${Buffer.byteLength(svg, 'utf8')} bytes, SVG`);
+
+  const ico = renderBrandFaviconIco([16, 32]);
+  writeIfChanged('public/favicon.ico', ico, `${ico.length} bytes, 16x16 & 32x32 ICO`);
+
+  const appleTouchIcon = renderBrandMarkPng(180);
+  writeIfChanged('public/apple-touch-icon.png', appleTouchIcon, `${appleTouchIcon.length} bytes, 180x180 PNG`);
 }
 
 async function syncTitleFont() {
@@ -42,6 +67,7 @@ async function syncTitleFont() {
 async function main() {
   syncHeading('README.md');
   syncHeading('명세.md', ' 구현 명세');
+  syncBrandIcons();
   if (!process.argv.includes('--skip-font')) {
     await syncTitleFont();
   }

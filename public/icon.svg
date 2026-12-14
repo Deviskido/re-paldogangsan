@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 36">
-  <circle cx="29" cy="9" r="7" fill="#f77a32"/>
-  <path fill="#19705a" d="M1 29 12 10q3-5 6 0l7 12-4 6-6-10-6 11Z"/>
-  <path fill="#0d493c" d="M8 33q10-2 19-14 4-5 7 0l9 14h-8l-5-8q-7 8-22 8Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="paldo-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff7e6"/>
+      <stop offset="100%" stop-color="#fde4b4"/>
+    </linearGradient>
+    <clipPath id="paldo-badge">
+      <rect width="64" height="64" rx="16"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#paldo-badge)">
+    <rect width="64" height="64" fill="url(#paldo-sky)"/>
+    <circle cx="43" cy="20" r="9.5" fill="#ee6a24"/>
+    <path fill="#1d7d63" d="M-2 50L17 25Q22.5 18 28 25L46 48L46 66L-2 66Z"/>
+    <path fill="#0c5b46" d="M-2 55Q16 52 31 38L40 30Q45 25 50 30L66 48L66 66L-2 66Z"/>
+  </g>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#0c5b46" stroke-opacity="0.12" stroke-width="1.5"/>
 </svg>

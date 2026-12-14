@@ -29,6 +29,7 @@ npm run build
 ## 데이터 및 상호명 변경
 
 - 상호명을 변경할 때는 [브랜드 설정](src/config/brand.ts)의 `BRAND.name`만 수정하고 `npm run brand:sync`를 실행하면 문서 제목과 타이틀 폰트 서브셋까지 한 번에 갱신됩니다.
+- 로고와 브라우저 파비콘을 변경할 때는 [브랜드 마크 정의](src/config/brand-mark.ts)를 수정하고 `npm run brand:icons`를 실행하면 헤더·푸터 로고와 `public/icon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`가 캐시 무효화 버전과 함께 일괄 동기화됩니다.
 - 쇼핑몰을 추가하거나 수정할 때는 [목록 원본](data/local-government-malls/malls.json)과 [지역별 표](data/local-government-malls/README.md)를 함께 갱신합니다.
 - 상품을 가져올 때는 [데이터 규칙](data/README.md)을 확인하고 `npm run data:import -- path/to/catalog.json`을 실행합니다. 이 명령은 기존 카탈로그 전체를 교체합니다.
 - 데이터 변경 후 검사와 빌드를 다시 실행합니다. 자동 상품 수집과 문의 접수는 아직 제공하지 않습니다.

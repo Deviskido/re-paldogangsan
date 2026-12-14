@@ -19,6 +19,7 @@
     "test": "ts-node --project tsconfig.scripts.json tests/discovery.test.ts && ts-node --project tsconfig.scripts.json tests/mall-directory.test.ts",
     "malls:check": "ts-node --project tsconfig.scripts.json scripts/check-malls.ts",
     "brand:sync": "ts-node --project tsconfig.scripts.json scripts/sync-brand.ts",
+    "brand:icons": "ts-node --project tsconfig.scripts.json scripts/sync-brand.ts --skip-font",
     "data:import": "ts-node --project tsconfig.scripts.json scripts/import-catalog.ts"
   },
   "dependencies": {
