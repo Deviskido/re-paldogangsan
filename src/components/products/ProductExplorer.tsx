@@ -2,11 +2,13 @@
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { products, malls, mallCountsByRegion, categories, categoryCounts, isSample, updatedAt } from '@/lib/catalog';
-import Link from 'next/link';
+import RegionalMalls from '../malls/RegionalMalls';
 import { discover } from '@/lib/discovery';
-import { REGION_NAMES } from '@/types/mall';
+import { REGION_NAMES, type Region } from '@/types/mall';
 import ProductGrid from './ProductGrid';
 import KoreaMap from '../maps/KoreaMap';
+import { track } from '@/lib/analytics';
+import { useSearchAnalytics } from '../useSearchAnalytics';
 
 export default function ProductExplorer({ home = false, title = '상품 찾기' }: { home?: boolean; title?: string }) {
   const searchParams = useSearchParams();
@@ -14,17 +16,25 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
   const router = useRouter();
   const pathname = usePathname() || '/';
   const query = params.get('q') || '';
-  const region = params.get('region') || '';
+  const regionParam = params.get('region') || '';
+  const region = Object.hasOwn(REGION_NAMES, regionParam) ? regionParam as Region : '';
   const selected = params.getAll('category');
   const mode = params.get('mode') === 'AND' ? 'AND' : 'OR';
   const sort = params.get('sort') || 'relevance';
   const results = discover(products, { q: query, region, categories: selected, mode, sort });
+  useSearchAnalytics('product_search', products.length ? query : '', results.length);
+  function selectRegion(code: string, source: 'map' | 'chip') {
+    const value = region === code ? '' : code;
+    if (region !== value) track('region_filter', { region: value || 'all', source });
+    update('region', value);
+  }
   function update(key: string, value: string) {
     const next = new URLSearchParams(params.toString());
     if (value) next.set(key, value); else next.delete(key);
     router.push(`${pathname}?${next}`, { scroll: false });
   }
   function toggle(category: string) {
+    track('category_click', { category, selected: !selected.includes(category) });
     const next = new URLSearchParams(params.toString());
     next.delete('category');
     (selected.includes(category) ? selected.filter(item => item !== category) : [...selected, category]).forEach(item => next.append('category', item));
@@ -37,11 +47,11 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
         <h1 className="text-3xl sm:text-5xl font-bold leading-tight">{home ? <>팔도의 좋은 것들을,<br />한 곳에서 만나보세요.</> : title}</h1>
         <p className="mt-5 text-emerald-100">지역별 쇼핑몰을 둘러보고 판매처에서 상품을 확인하세요.</p>
         <p className="mt-6 text-sm">쇼핑몰 주소 {malls.length}개 · {isSample ? '샘플 ' : ''}상품 {products.length}개 · 전국 17개 시·도 탐색</p>
-        <Link href="/malls" className="inline-block mt-4 underline">실제 쇼핑몰 둘러보기 →</Link>
+        <a href="#region-heading" className="inline-block mt-4 underline">지역별 쇼핑몰 둘러보기 ↓</a>
       </div>
     </header>
     <div className="max-w-6xl mx-auto px-5 py-8">
-      {!products.length ? <p className="rounded-lg border p-4 mb-6">아직 등록된 상품이 없습니다. <Link href="/malls" className="underline">쇼핑몰에서 직접 상품 찾기 →</Link></p> : <>
+      {!products.length ? <p className="rounded-lg border p-4 mb-6">아직 등록된 상품이 없습니다. 아래에서 지역을 선택해 쇼핑몰을 둘러보세요.</p> : <>
       <p className="rounded-lg bg-amber-50 dark:bg-amber-950 border border-amber-200 dark:border-amber-800 p-4 text-sm mb-6">{isSample ? '상품과 가격은 샘플이며 실제 쇼핑몰과 연결되지 않습니다.' : '구매 전 판매처에서 최신 가격과 재고를 확인해 주세요.'} <span className="block mt-1">상품 데이터 기준: {updatedAt.slice(0, 10)}</span></p>
       <label className="block font-semibold mb-2" htmlFor="product-query">상품 검색</label>
       <input id="product-query" type="search" value={query} onChange={event => update('q', event.target.value)} placeholder="상품, 쇼핑몰, 지역, 카테고리 · 초성 검색도 가능해요" className="w-full p-4 rounded-xl border bg-white dark:bg-slate-900" />
@@ -53,16 +63,14 @@ export default function ProductExplorer({ home = false, title = '상품 찾기' 
           selectedRegion={region}
           mallCounts={mallCountsByRegion}
           productCounts={Object.fromEntries(Object.keys(REGION_NAMES).map(code => [code, products.filter(product => product.mall_region === code).length]))}
-          onRegionClick={code => update('region', region === code ? '' : code)}
+          onRegionClick={code => selectRegion(code, 'map')}
         />}
         <div className="flex flex-wrap gap-2">
-          <button className="filter-chip" aria-pressed={!region} onClick={() => update('region', '')}>전국 · {home ? `쇼핑몰 ${malls.length}` : `상품 ${products.length}`}</button>
-          {Object.entries(REGION_NAMES).map(([code, name]) => <button key={code} className="filter-chip" aria-pressed={region === code} onClick={() => update('region', region === code ? '' : code)}>{name} <span className="opacity-60">{home ? `쇼핑몰 ${mallCountsByRegion[code] || 0}` : `상품 ${products.filter(product => product.mall_region === code).length}`}</span></button>)}
+          <button className="filter-chip" aria-pressed={!region} onClick={() => selectRegion('', 'chip')}>전국 · 쇼핑몰 {malls.length}</button>
+          {Object.entries(REGION_NAMES).map(([code, name]) => <button key={code} className="filter-chip" aria-pressed={region === code} onClick={() => selectRegion(code, 'chip')}>{name} <span className="opacity-60">쇼핑몰 {mallCountsByRegion[code] || 0}</span></button>)}
         </div>
-        <Link href={region ? `/malls?region=${encodeURIComponent(region)}` : '/malls'} className="inline-block mt-4 text-emerald-800 dark:text-emerald-300 underline">
-          {region ? `이 지역 쇼핑몰 ${mallCountsByRegion[region] || 0}개 보기` : `전국 쇼핑몰 ${malls.length}개 보기`} →
-        </Link>
       </section>
+      <RegionalMalls key={region} region={region} />
       {products.length > 0 && <>
       <section className="mt-7" aria-labelledby="category-heading">
         <h2 id="category-heading" className="font-semibold mb-3">어떤 상품을 찾으세요?</h2>

@@ -42,5 +42,6 @@ npm run build
 - [전체 파일 이동 기록](docs/file-moves.json)
 - [데이터 구조와 출처](data/README.md)
 - [정적 배포](docs/deployment.md)
+- [PostHog Cloud 무료 플랜 연결과 행동 분석](docs/analytics.md)
 - [수집기 골격](tools/scrapers/README.md)
 - [이전 구현 보관](legacy/README.md)

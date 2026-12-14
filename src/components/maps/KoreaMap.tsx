@@ -56,9 +56,9 @@ export default function KoreaMap({ onRegionClick, productCounts = {}, mallCounts
         <p className="text-sm text-emerald-800 dark:text-emerald-300 mb-2">지도로 둘러보기</p>
         <div aria-live="polite" className="min-h-24">
           <h3 className="text-xl font-bold">{activeName || '궁금한 지역을 선택하세요'}</h3>
-          <p className="mt-3 text-gray-600 dark:text-slate-300">{activeRegion ? `등록 ${unit} ${counts[activeRegion] || 0}개` : '지도를 눌러 지역을 선택하세요. 아래 링크에서 지역 쇼핑몰을 볼 수 있습니다.'}</p>
+          <p className="mt-3 text-gray-600 dark:text-slate-300">{activeRegion ? `등록 ${unit} ${counts[activeRegion] || 0}개` : `지도나 아래 버튼에서 지역을 선택하면 해당 지역의 ${unit} 목록이 바로 표시됩니다.`}</p>
         </div>
-        <p className="text-sm text-gray-500 dark:text-slate-400 mt-4">선택한 지역을 다시 누르면 전국 상품을 볼 수 있습니다. 작은 지역은 아래 버튼으로도 선택할 수 있어요.</p>
+        <p className="text-sm text-gray-500 dark:text-slate-400 mt-4">선택한 지역을 다시 누르면 전국 {unit} 목록으로 돌아갑니다.</p>
         <div className="flex flex-wrap gap-3 text-xs mt-6">
           <span><span className="inline-block h-3 w-3 rounded-sm bg-emerald-800 mr-1" />선택 지역</span>
           <span><span className="inline-block h-3 w-3 rounded-sm bg-emerald-300 mr-1" />{unit} 등록</span>
