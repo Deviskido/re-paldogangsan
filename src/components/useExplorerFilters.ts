@@ -27,6 +27,7 @@ export function useExplorerFilters() {
     const value = source !== 'directory' && region === code ? '' : code;
     if (value !== region) track('region_filter', { region: value || 'all', source });
     update('region', value);
+    return value;
   }
 
   function reset() {

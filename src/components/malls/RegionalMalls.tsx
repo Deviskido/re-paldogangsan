@@ -13,7 +13,7 @@ export default function RegionalMalls({ region }: { region: Region | '' }) {
   const visible = region ? matches : matches.slice(0, limit);
   const remaining = matches.length - visible.length;
 
-  return <section className="mt-8" aria-labelledby="mall-results-heading">
+  return <section aria-labelledby="mall-results-heading">
     <div className="results-bar">
       <h3 id="mall-results-heading" aria-live="polite" aria-atomic="true">
         {region ? REGION_NAMES[region] : '전국'} 쇼핑몰 <span>{matches.length}개</span>

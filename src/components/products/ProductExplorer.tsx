@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowDown, MapPin } from 'lucide-react';
 import { useExplorerFilters } from '../useExplorerFilters';
 import { products, malls, mallCountsByRegion, regionCount, categories, categoryCounts, isSample, updatedAt } from '@/lib/catalog';
@@ -28,12 +28,35 @@ export default function ProductExplorer(props: ExplorerProps) {
 
 function ExplorerContent({ home, title }: ExplorerProps) {
   const { params, region, selectRegion, update, reset } = useExplorerFilters();
+  const mallListRef = useRef<HTMLDivElement>(null);
+  const pendingScrollRef = useRef<{ targetRegion: string; seq: number } | null>(null);
+  const [scrollSeq, setScrollSeq] = useState(0);
   const query = params.get('q') || '';
   const selected = params.getAll('category');
   const mode = params.get('mode') === 'AND' ? 'AND' : 'OR';
   const sort = params.get('sort') || 'relevance';
   const results = discover(products, { q: query, region, categories: selected, mode, sort });
   useSearchAnalytics('product_search', products.length ? query : '', results.length);
+
+  function handleRegionSelect(code: string, source: 'map' | 'chip') {
+    const nextRegion = selectRegion(code, source);
+    const nextSeq = scrollSeq + 1;
+    pendingScrollRef.current = { targetRegion: nextRegion, seq: nextSeq };
+    setScrollSeq(nextSeq);
+  }
+
+  useEffect(() => {
+    const pending = pendingScrollRef.current;
+    if (!pending || region !== pending.targetRegion) return;
+    const rafId = window.requestAnimationFrame(() => {
+      pendingScrollRef.current = null;
+      const behavior: ScrollBehavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? 'auto'
+        : 'smooth';
+      mallListRef.current?.scrollIntoView({ behavior, block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [region, scrollSeq]);
   function toggle(category: string) {
     const adding = !selected.includes(category);
     track('category_click', { category, selected: adding });
@@ -64,7 +87,7 @@ function ExplorerContent({ home, title }: ExplorerProps) {
       {home && <KoreaMap
         selectedRegion={region}
         mallCounts={mallCountsByRegion}
-        onRegionClick={code => selectRegion(code, 'map')}
+        onRegionClick={code => handleRegionSelect(code, 'map')}
       />}
       <div className="min-w-0">
         <h2 id="region-title" className="region-title">
@@ -74,18 +97,20 @@ function ExplorerContent({ home, title }: ExplorerProps) {
           {home ? '지도나 지역 버튼에서 선택하세요. ' : ''}숫자는 소재지 기준 쇼핑몰 수입니다.
         </p>
         <div className="region-options">
-          <button aria-pressed={!region} aria-label={`전국 쇼핑몰 ${malls.length}개`} onClick={() => selectRegion('', 'chip')}>
+          <button aria-pressed={!region} aria-label={`전국 쇼핑몰 ${malls.length}개`} onClick={() => handleRegionSelect('', 'chip')}>
             전국 <span>{malls.length}</span>
           </button>
           {(Object.keys(REGION_NAMES) as Region[]).map(code => {
             const count = mallCountsByRegion[code] || 0;
-            return <button key={code} aria-pressed={region === code} onClick={() => selectRegion(code, 'chip')}
+            return <button key={code} aria-pressed={region === code} onClick={() => handleRegionSelect(code, 'chip')}
               aria-label={`${REGION_NAMES[code]} 쇼핑몰 ${count}개`}>
               {REGION_LABELS[code]} <span>{count}</span>
             </button>;
           })}
         </div>
-        <RegionalMalls key={region} region={region} />
+        <div ref={mallListRef} className="mt-8 scroll-mt-6">
+          <RegionalMalls key={region} region={region} />
+        </div>
       </div>
     </section>
       {products.length > 0 && <>
