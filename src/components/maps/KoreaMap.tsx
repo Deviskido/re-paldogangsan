@@ -69,10 +69,6 @@ export default function KoreaMap({ onRegionClick, mallCounts, selectedRegion }: 
           );
         })}
       </svg>
-      <figcaption>
-        지도 경계 <a href="https://github.com/VictorCazanave/svg-maps/tree/master/packages/south-korea"
-          target="_blank" rel="noopener noreferrer" className="underline">svg-maps</a> · CC BY 4.0 · 색상 및 상호작용 수정
-      </figcaption>
     </figure>
   );
 }
