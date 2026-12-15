@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import source from '../data/local-government-malls/malls.json';
 import availability from '../data/local-government-malls/availability.json';
+import logos from '../data/local-government-malls/logos.json';
 import { readAvailability, hiddenIds } from '../src/lib/mall-availability';
 import { checkBySite, classifyPage, nextState } from '../scripts/mall-probe';
 import { parseMallDirectory } from '../src/lib/mall-directory';
@@ -9,6 +12,13 @@ import { malls, mallCountsByRegion, isSample } from '../src/lib/catalog';
 const directory = parseMallDirectory(source);
 assert.equal(directory.length, source.length);
 assert.equal(new Set(directory.map(mall => mall.id)).size, source.length);
+const mallIds = new Set(directory.map(mall => mall.source_id));
+for (const [id, url] of Object.entries(logos)) {
+  assert(mallIds.has(Number(id)), `주소록에 없는 쇼핑몰 로고 ${id}`);
+  assert.equal(new URL(url).protocol, 'https:');
+  const image = readFileSync(join(__dirname, '../public/images/malls', `${id}.webp`));
+  assert.equal(image.toString('ascii', 8, 12), 'WEBP', `잘못된 로고 파일 ${id}`);
+}
 assert.equal(directory.filter(mall => mall.collection_status === 'error').length, 1);
 assert.equal(directory.filter(mall => mall.collection_status === 'unscraped').length, source.length - 1);
 assert.equal(directory.find(mall => mall.name === '남도장터')?.region, 'jeonnam');

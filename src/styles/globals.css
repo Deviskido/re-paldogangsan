@@ -238,7 +238,9 @@
   .results-bar h3, .results-bar p { @apply text-xl font-bold; }
   .text-action { @apply inline-flex items-center gap-1.5 text-sm font-bold min-h-11; }
   .text-action:hover { @apply underline; }
-  .mall-row { @apply flex items-center justify-between border-b gap-3 py-4; }
+  .mall-row { @apply flex items-center border-b gap-3 py-4; }
+  .mall-row > div { @apply min-w-0 flex-1; }
+  .mall-logo { @apply w-20 lg:w-[104px] h-12 shrink-0 rounded-lg bg-white object-contain p-1; }
   .mall-location { @apply text-sm text-muted-foreground; }
   .mall-row h4, .mall-card h2 { @apply text-lg font-bold mt-1; }
   .mall-visit {

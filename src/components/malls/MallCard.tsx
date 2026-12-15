@@ -1,4 +1,6 @@
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
+import logos from '../../../data/local-government-malls/logos.json';
 import type { DirectoryMall } from '@/lib/mall-directory';
 import { REGION_NAMES } from '@/types/mall';
 import { track } from '@/lib/analytics';
@@ -18,6 +20,15 @@ export default function MallCard({ mall, position, compact = false }: { mall: Di
 
   return (
     <article className={compact ? 'mall-row' : 'mall-card'}>
+      {compact && Object.hasOwn(logos, mall.source_id) && (
+        <Image
+          className="mall-logo"
+          src={`/images/malls/${mall.source_id}.webp`}
+          alt=""
+          width={104}
+          height={48}
+        />
+      )}
       <div>
         <p className="mall-location">{location}</p>
         <Heading>{mall.name}</Heading>
