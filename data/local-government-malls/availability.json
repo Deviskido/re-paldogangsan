@@ -1,5 +1,12 @@
 [
   {
+    "id": 4,
+    "name": "대전사랑몰",
+    "state": "pending",
+    "reason": "HTTP 410",
+    "since": "2026-12-16"
+  },
+  {
     "id": 5,
     "name": "착착착",
     "state": "hidden",
@@ -49,11 +56,32 @@
     "since": "2026-12-14"
   },
   {
+    "id": 89,
+    "name": "함양군쇼핑몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-16"
+  },
+  {
+    "id": 92,
+    "name": "김해온몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-16"
+  },
+  {
     "id": 95,
     "name": "아산맑은물",
     "state": "hidden",
     "reason": "사용자 접속 불가 제보로 수동 비공개",
     "since": "2026-12-14"
+  },
+  {
+    "id": 102,
+    "name": "영광몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-16"
   },
   {
     "id": 122,
