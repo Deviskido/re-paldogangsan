@@ -74,7 +74,6 @@ function MallDirectory() {
       <small className="text-muted-foreground text-sm">상품 수집 상태는 영업 여부와 무관합니다.</small>
     </div>
     {filtered.length ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((mall, index) => <MallCard key={mall.id} mall={mall} position={index + 1} />)}</div> : <p className="py-12 text-center">해당 조건의 쇼핑몰이 없습니다. 다른 지역이나 검색어를 선택해 주세요.</p>}
-    <p className="mt-8 text-sm text-muted-foreground">자료 출처 · <a className="underline" href="https://foodnuri.go.kr/portal/main/contents.do?menuNo=300159" target="_blank" rel="noopener noreferrer">농식품정보누리 지자체 온라인몰</a> 및 각 쇼핑몰의 안내 자료</p>
   </div>;
 }
 export default function MallsPage() { return <Suspense fallback={<p className="p-12" role="status">쇼핑몰 목록을 준비하고 있습니다…</p>}><MallDirectory /></Suspense>; }
