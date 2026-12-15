@@ -30,3 +30,9 @@
 | 제주 | 4 | [서귀포in정](https://www.sgpij.com/) · [이제주몰](https://mall.ejeju.net/main/index.do) · [탐나는장터](https://www.tamnao.com/jejusimall) · [탐나오](https://www.tamnao.com/) |
 
 목록을 갱신할 때는 JSON을 수정하고 위 표도 함께 갱신한다. 기존 `id`와 `engname`은 상품 카탈로그에서 참조하므로 유지한다. 정적 사이트에 반영하려면 다시 빌드한다.
+
+## 지역별 쇼핑몰 로고
+
+[logos.json](logos.json)에 쇼핑몰 `id`별 원본 이미지 주소를 기록한다. 화면에서는 [public/images/malls](../../public/images/malls)의 `{id}.webp`를 사용한다. 로고가 등록되지 않은 몰은 이름만 표시한다.
+
+대부분 각 몰의 머리글 로고를 사용했다. 마켓경기는 공식 카카오톡 채널, 부기타운은 부산시보에 실린 매장 화면, 완주몰은 자체 쇼핑몰에서 가져왔다. 동백몰·울산몰·양산몰은 이용 앱의 공식 아이콘을 사용한다. 태안군 직거래장터는 안내 배너의 꽃다지 표장, 탐나는장터는 입점 플랫폼인 탐나오의 로고를 사용한다.
