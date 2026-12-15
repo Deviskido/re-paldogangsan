@@ -36,13 +36,16 @@ export default function MallCard({ mall, position, compact = false }: { mall: Di
       </div>
       {!compact && (
         <div className="mall-details">
-          {!mall.app && <p className="break-all">{mall.url}</p>}
+          {!mall.app && (
+            <a className="break-all underline" href={mall.url} onClick={trackVisit}
+              target="_blank" rel="noopener noreferrer">
+              {mall.url}<span className="sr-only"> (새 탭)</span>
+            </a>
+          )}
           <p>
             {mall.collection_status === 'error' ? '수집 오류 기록 있음' : '상품 미수집'}
             {' · '}연결 상품 {mall.product_count}개
           </p>
-          {!mall.app && <a className="underline" href={mall.source_urls[0]} target="_blank" rel="noopener noreferrer"
-            aria-label={`${mall.name} 출처 보기 (새 탭)`}>출처 보기</a>}
         </div>
       )}
       <a href={mall.url} onClick={trackVisit} target="_blank" rel="noopener noreferrer"
