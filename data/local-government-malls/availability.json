@@ -2,7 +2,7 @@
   {
     "id": 4,
     "name": "대전사랑몰",
-    "state": "pending",
+    "state": "hidden",
     "reason": "HTTP 410",
     "since": "2026-12-16"
   },
@@ -58,14 +58,14 @@
   {
     "id": 89,
     "name": "함양군쇼핑몰",
-    "state": "pending",
+    "state": "hidden",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-16"
   },
   {
     "id": 92,
     "name": "김해온몰",
-    "state": "pending",
+    "state": "hidden",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-16"
   },
@@ -79,7 +79,7 @@
   {
     "id": 102,
     "name": "영광몰",
-    "state": "pending",
+    "state": "hidden",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-16"
   },
