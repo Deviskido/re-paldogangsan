@@ -84,6 +84,13 @@
     "since": "2026-12-16"
   },
   {
+    "id": 106,
+    "name": "동백몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-17"
+  },
+  {
     "id": 122,
     "name": "거제몰",
     "state": "hidden",
