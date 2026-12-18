@@ -28,6 +28,13 @@
     "since": "2026-12-14"
   },
   {
+    "id": 27,
+    "name": "음성장터",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-18"
+  },
+  {
     "id": 39,
     "name": "진안고원몰",
     "state": "hidden",
@@ -54,6 +61,20 @@
     "state": "hidden",
     "reason": "DNS 조회 실패",
     "since": "2026-12-14"
+  },
+  {
+    "id": 60,
+    "name": "화순팜",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-18"
+  },
+  {
+    "id": 61,
+    "name": "곡성몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-18"
   },
   {
     "id": 89,
@@ -86,9 +107,9 @@
   {
     "id": 106,
     "name": "동백몰",
-    "state": "pending",
+    "state": "hidden",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
-    "since": "2026-12-17"
+    "since": "2026-12-18"
   },
   {
     "id": 122,
