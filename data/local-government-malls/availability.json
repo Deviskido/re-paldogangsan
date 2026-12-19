@@ -30,9 +30,9 @@
   {
     "id": 27,
     "name": "음성장터",
-    "state": "pending",
+    "state": "hidden",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
-    "since": "2026-12-18"
+    "since": "2026-12-19"
   },
   {
     "id": 39,
@@ -63,18 +63,11 @@
     "since": "2026-12-14"
   },
   {
-    "id": 60,
-    "name": "화순팜",
+    "id": 88,
+    "name": "공룡나라쇼핑몰",
     "state": "pending",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
-    "since": "2026-12-18"
-  },
-  {
-    "id": 61,
-    "name": "곡성몰",
-    "state": "pending",
-    "reason": "UND_ERR_CONNECT_TIMEOUT",
-    "since": "2026-12-18"
+    "since": "2026-12-19"
   },
   {
     "id": 89,
@@ -110,6 +103,20 @@
     "state": "hidden",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-18"
+  },
+  {
+    "id": 108,
+    "name": "울산몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-19"
+  },
+  {
+    "id": 121,
+    "name": "태안군 농특산물 비대면 직거래장터",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-19"
   },
   {
     "id": 122,
