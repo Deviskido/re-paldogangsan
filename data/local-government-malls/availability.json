@@ -28,6 +28,34 @@
     "since": "2026-12-14"
   },
   {
+    "id": 8,
+    "name": "양주농부마켓",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
+  },
+  {
+    "id": 30,
+    "name": "농사랑",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
+  },
+  {
+    "id": 32,
+    "name": "e홍성장터",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
+  },
+  {
+    "id": 33,
+    "name": "서산뜨레",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
+  },
+  {
     "id": 39,
     "name": "진안고원몰",
     "state": "hidden",
@@ -56,6 +84,13 @@
     "since": "2026-12-14"
   },
   {
+    "id": 86,
+    "name": "남해몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
+  },
+  {
     "id": 89,
     "name": "함양군쇼핑몰",
     "state": "hidden",
@@ -77,6 +112,13 @@
     "since": "2026-12-14"
   },
   {
+    "id": 98,
+    "name": "사천몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
+  },
+  {
     "id": 102,
     "name": "영광몰",
     "state": "hidden",
@@ -89,6 +131,20 @@
     "state": "hidden",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-18"
+  },
+  {
+    "id": 117,
+    "name": "굿뜨래몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
+  },
+  {
+    "id": 119,
+    "name": "고맛나루장터",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-25"
   },
   {
     "id": 122,
