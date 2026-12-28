@@ -56,9 +56,16 @@
     "since": "2026-12-14"
   },
   {
+    "id": 88,
+    "name": "공룡나라쇼핑몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2026-12-28"
+  },
+  {
     "id": 89,
     "name": "함양군쇼핑몰",
-    "state": "hidden",
+    "state": "recovering",
     "reason": "UND_ERR_CONNECT_TIMEOUT",
     "since": "2026-12-16"
   },
