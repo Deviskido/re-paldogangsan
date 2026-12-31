@@ -18,40 +18,46 @@ export default function MallCard({ mall, position, compact = false }: { mall: Di
     });
   }
 
+  const linkProps = {
+    href: mall.url, onClick: trackVisit, target: '_blank', rel: 'noopener noreferrer',
+  };
+  const logo = Object.hasOwn(logos, mall.source_id) && (
+    <Image
+      className="mall-logo"
+      src={`/images/malls/${mall.source_id}.webp`}
+      alt=""
+      width={compact ? 104 : 224}
+      height={compact ? 48 : 64}
+    />
+  );
+  const info = (
+    <div>
+      <p className="mall-location">{location}</p>
+      <Heading>{mall.name}</Heading>
+      {mall.app && <p className="mt-1 text-sm">{mall.app} 앱에서 이용</p>}
+    </div>
+  );
+
+  if (compact) {
+    return (
+      <article className="mall-row">
+        {logo}
+        {info}
+        <a {...linkProps} className="mall-visit" aria-label={`${mall.name} ${action} (새 탭)`}>
+          <span>{action}</span><ArrowUpRight size={18} aria-hidden="true" />
+        </a>
+      </article>
+    );
+  }
+
   return (
-    <article className={compact ? 'mall-row' : 'mall-card'}>
-      {compact && Object.hasOwn(logos, mall.source_id) && (
-        <Image
-          className="mall-logo"
-          src={`/images/malls/${mall.source_id}.webp`}
-          alt=""
-          width={104}
-          height={48}
-        />
-      )}
-      <div>
-        <p className="mall-location">{location}</p>
-        <Heading>{mall.name}</Heading>
-        {mall.app && <p className="mt-1 text-sm">{mall.app} 앱에서 이용</p>}
+    <a {...linkProps} className="mall-card">
+      {logo}
+      <div className="mall-card-info">
+        {info}
+        <ArrowUpRight size={20} aria-hidden="true" />
       </div>
-      {!compact && (
-        <div className="mall-details">
-          {!mall.app && (
-            <a className="break-all underline" href={mall.url} onClick={trackVisit}
-              target="_blank" rel="noopener noreferrer">
-              {mall.url}<span className="sr-only"> (새 탭)</span>
-            </a>
-          )}
-          <p>
-            {mall.collection_status === 'error' ? '수집 오류 기록 있음' : '상품 미수집'}
-            {' · '}연결 상품 {mall.product_count}개
-          </p>
-        </div>
-      )}
-      <a href={mall.url} onClick={trackVisit} target="_blank" rel="noopener noreferrer"
-        className="mall-visit" aria-label={`${mall.name} ${action} (새 탭)`}>
-        <span>{action}</span><ArrowUpRight size={18} aria-hidden="true" />
-      </a>
-    </article>
+      <span className="sr-only">{mall.app && '이용 안내'} (새 탭)</span>
+    </a>
   );
 }

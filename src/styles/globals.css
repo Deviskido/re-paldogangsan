@@ -239,19 +239,22 @@
   .text-action:hover { @apply underline; }
   .mall-row { @apply flex items-center border-b gap-3 py-4; }
   .mall-row > div { @apply min-w-0 flex-1; }
-  .mall-logo { @apply w-20 lg:w-[104px] h-12 shrink-0 rounded-lg bg-white object-contain p-1; }
+  .mall-logo { @apply shrink-0 bg-white object-contain; }
+  .mall-row .mall-logo { @apply w-20 lg:w-[104px] h-12 rounded-lg p-1; }
   .mall-location { @apply text-sm text-muted-foreground; }
   .mall-row h4, .mall-card h2 { @apply text-lg font-bold mt-1; }
   .mall-visit {
     @apply flex items-center justify-center gap-1.5 px-3 min-h-11 border rounded-lg text-sm shrink-0 font-bold;
     color: var(--pine);
   }
-  .mall-card { @apply flex flex-col gap-4 border rounded-xl p-5 transition-colors; }
-  .mall-card:hover { border-color: var(--coast); }
+  .mall-card { @apply flex flex-col overflow-hidden rounded-xl border bg-white; }
+  .mall-card .mall-logo { @apply mx-auto my-6 h-16; }
+  .mall-card-info { @apply flex flex-1 items-center justify-between gap-3 bg-background px-5 py-4 transition-colors; }
+  .mall-card .mall-logo + .mall-card-info { @apply border-t; }
+  .mall-card-info svg { @apply shrink-0; color: var(--pine); }
+  .mall-card:is(:hover, :focus-visible) { border-color: var(--coast); }
+  .mall-card:is(:hover, :focus-visible) .mall-card-info { background: var(--wash); }
   .mall-card h2 { @apply text-xl; }
-  .mall-card .mall-visit { @apply mt-auto; }
-  .mall-details { @apply flex flex-col items-start gap-1.5 text-sm text-muted-foreground; }
-  .mall-details a { @apply inline-flex items-center min-h-8; color: var(--pine); }
   .directory-filters { @apply my-7 grid grid-cols-2 gap-3 md:flex md:flex-wrap md:items-end; }
   .directory-filters label { @apply text-sm font-bold; }
   .directory-filters select, .directory-filters input {
