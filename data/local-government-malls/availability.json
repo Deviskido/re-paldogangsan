@@ -1,5 +1,12 @@
 [
   {
+    "id": 3,
+    "name": "광주김치몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2027-01-02"
+  },
+  {
     "id": 4,
     "name": "대전사랑몰",
     "state": "hidden",
@@ -56,6 +63,20 @@
     "since": "2026-12-14"
   },
   {
+    "id": 60,
+    "name": "화순팜",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2027-01-02"
+  },
+  {
+    "id": 61,
+    "name": "곡성몰",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2027-01-02"
+  },
+  {
     "id": 89,
     "name": "함양군쇼핑몰",
     "state": "hidden",
@@ -70,11 +91,25 @@
     "since": "2026-12-16"
   },
   {
+    "id": 93,
+    "name": "이제주몰",
+    "state": "pending",
+    "reason": "CERT_HAS_EXPIRED",
+    "since": "2027-01-02"
+  },
+  {
     "id": 95,
     "name": "아산맑은물",
     "state": "hidden",
     "reason": "사용자 접속 불가 제보로 수동 비공개",
     "since": "2026-12-14"
+  },
+  {
+    "id": 101,
+    "name": "광양 농특산물온라인마켓",
+    "state": "pending",
+    "reason": "UND_ERR_CONNECT_TIMEOUT",
+    "since": "2027-01-02"
   },
   {
     "id": 102,
